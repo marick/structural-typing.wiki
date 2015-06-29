@@ -3,3 +3,7 @@ Changing the result-handler functions
 * [[Using a logging library]]
 * [[Using the Either monad]]
 
+* Types are defined with predicates
+* All about condensed type descriptions
+
+
