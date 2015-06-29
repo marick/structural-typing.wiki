@@ -42,6 +42,7 @@ user=> (global/type! :Account {:password good-password?})
 user=> (type/checked :Account {:password "foo"})
 :password should be `your custom predicate`; it is `"foo"`
 => nil
+```
 
 Not only does it spill the password into the log, it also has a not-so-good name for the predicate. (If I'd used `defn` instead of `def`, it would have been able to deduce a better name.) Both problems are fixed like this:
 
