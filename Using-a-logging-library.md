@@ -63,7 +63,7 @@ The code looks like this:
 
 ```
 
-Notice that every one of the oopsies has the `:whole-value` of the original candidate string. (The error handler will never be called unless there's at least one oopsie.)
+Notice that every one of the oopsies has the `:whole-value` of the original candidate value. (The error handler will never be called unless there's at least one oopsie.)
 
 Notice also that [explanations](http://marick.github.io/structural-typing/structural-typing.api.custom.html#var-explanations) will produces the text appropriate to each oopsie's predicate. 
 
