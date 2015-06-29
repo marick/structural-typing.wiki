@@ -1,0 +1,24 @@
+`named` and `type!` assemble their descriptions of a type from one or more *condensed type descriptions*. They come in two forms, maps and vectors. Maps associate predicates with *paths*. Vectors describe paths that must lead to a non-nil value. 
+
+## Paths
+
+The simplest path is a single keyword. It is the same as a vector containing that keyword.
+
+A sequence of keywords has the same meaning as the second argument to `get-in`. 
+
+An element of a path may be a vector, called a *fork*. The fork converts a single path into N paths, illustrated by these examples:
+
+* `[:a [:b1 :b2] :c]` means these paths: `[:a :b1 :c]` and `[:a :b2 :c]`.
+* `[:a [:b1 :b2] [:c1 :c2]` means four paths: `[:a :b1 :c1]`, `[:a :b2 :c1]`, `[:a :b1 :c2]`, `[:a :b2 :c2]`.
+
+An element of a path may be the special token `ALL`, which means that the previous key has a collection as its argument. The path is forked into paths, one for each collection value. When displayed, the index of the collection value is appended.
+
+* Given `{:a [1 2]}`, `[:a ALL]` represents `[:a][0]` (with value `1`) and `[:a][1]` (with value `2`).
+
+There may be be multiple `ALL` tokens in the path. However, that currently makes the index suffix less useful. Given `[:a ALL :b ALL]`, you might see output of `[:a ALL :b ALL][2]`. It's up to you to work out which leaf value is third in `{:a [{:b []} {:b [1 2]} {:b [1 2 3]}]}`. 
+
+Predicates filter leaf values. ....
+
+## Maps
+
+## Vectors
