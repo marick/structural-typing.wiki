@@ -38,7 +38,7 @@ Notice that the return value is still `nil`, which [mkfn:apply-to-each-explanati
 
 -----------------
 
-When I look at logs, I like to see both the entire value that provoked the candidate and a stack trace that tells me where it happened. To satisfy me, we'll do the following for any type-check failure:
+When I look at logs, I like to see both the entire value that provoked the error and a stack trace that tells me where in the code it happened. To satisfy me, we'll do the following for any type-check failure:
 
 * Print the original value at the info level.
 * Print each explanation, also at the info level.
