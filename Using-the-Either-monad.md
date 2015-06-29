@@ -14,7 +14,8 @@ Here's a simple example, using the [[recommended setup]]:
   (-> type/empty-type-repo
       ...
       (type/replace-success-handler m/right)
-      (type/replace-error-handler (custom/mkfn:apply-to-explanation-collection m/left))))
+      (type/replace-error-handler 
+        (custom/mkfn:apply-to-explanation-collection m/left))))
 
 ```
 
@@ -46,7 +47,7 @@ user=> (map pprint (m/lefts result))
 (nil nil nil)
 ```
 
-That's annoying because we've lost track of which of the original arguments were invalid. We'd rather than the original value included in the `Left`. That's done like this:
+That's annoying because we've lost track of which of the original map arguments were invalid. We'd rather that the original value included in the `Left`. That's done like this:
 
 ```clojure
 (defn add-whole-value [oopsies]
