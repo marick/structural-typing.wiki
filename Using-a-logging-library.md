@@ -38,13 +38,13 @@ Notice that the return value is still `nil`, which [mkfn:apply-to-each-explanati
 
 -----------------
 
-When I look at logs, I like to see both the entire value that provoked the candidate and a stack trace that tells me where it happened. To do that, we'll do the following for any type-check failure:
+When I look at logs, I like to see both the entire value that provoked the candidate and a stack trace that tells me where it happened. To satisfy me, we'll do the following for any type-check failure:
 
 * Print the original value at the info level.
-* Print each line also at the info level.
+* Print each explanation, also at the info level.
 * Print the stack trace at the error level (which my own variant of Timbre's `error` does automatically).
 
-That's done like this:
+The code looks like this:
 
 ```clojure
 (timbre/set-level! :info)
@@ -55,6 +55,12 @@ That's done like this:
   (log/info (str/trimr (with-out-str (pprint (:whole-value (first oopsies))))))
   (doseq [e (custom/explanations oopsies)] (log/info e))
   (log/error "Boundary type check failed"))
+
+(def type-repo
+  (-> type/empty-type-repo
+      ...
+      (type/replace-error-handler error-explainer)))
+
 ```
 
 Notice that every one of the oopsies has the `:whole-value` of the original candidate string. (The error handler will never be called unless there's at least one oopsie.)
