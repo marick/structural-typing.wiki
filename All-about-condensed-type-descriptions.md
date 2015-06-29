@@ -11,7 +11,7 @@ An element of a path may be a vector, called a *fork*. The fork converts a singl
 * `[:a [:b1 :b2] :c]` means these paths: `[:a :b1 :c]` and `[:a :b2 :c]`.
 * `[:a [:b1 :b2] [:c1 :c2]` means four paths: `[:a :b1 :c1]`, `[:a :b2 :c1]`, `[:a :b1 :c2]`, `[:a :b2 :c2]`.
 
-An element of a path may be the special token `ALL`, which means that the previous key has a collection as its argument. The path is forked into paths, one for each collection value. When displayed, the index of the collection value is appended.
+An element of a path may be the special token `ALL`, which means that the previous key has a collection as its value. The path is forked into paths, one for each collection value. When displayed, the index of the collection value is appended.
 
 * Given `{:a [1 2]}`, `[:a ALL]` represents `[:a][0]` (with value `1`) and `[:a][1]` (with value `2`).
 
