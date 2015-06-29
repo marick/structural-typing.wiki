@@ -1,4 +1,4 @@
-Types are defined by associating one or more predicates to [[paths|All about condensed type descriptions]] into structures. 
+Types are defined by associating one or more predicates with [[paths|All about condensed type descriptions]] into structures. 
 
 At type-definition time, predicates are wrapped in a function that preserves the original behavior except when:
 
@@ -56,3 +56,9 @@ user=> (type/checked :Account {:password "foo"})
 :password should contain a digit
 => nil
 ```
+
+See the [predicates](http://marick.github.io/structural-typing/structural-typing.api.predicates.html) and [custom](http://marick.github.io/structural-typing/structural-typing.api.custom.html) namespaces for examples of–and utilities for–defining predicates. 
+
+### Custom predicates
+
+There's no implementation difference between supplying a custom name or explainer function to a predicate in a type definition and creating a custom, well-explained predicate for use in many type definitions. You use `show-as` and `explain-with` in each case.  
