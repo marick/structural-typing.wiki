@@ -98,4 +98,57 @@ Three different kinds of semantics for the same syntax is... not ideal. For read
                     [:a (forks :b1 :b2) :c])) 
 ```
 
+You can include a map within one of the required-element paths, as long as it is in the last position. That means that the paths of that map are required; all other predicates are ignored. Here's an example:
+
+```clojure
+(def kvs {:x even?
+          :y {:z even?}
+          [:a :b :c] even?})
+(type! :X (requires [:p1 :p2 kvs]))
+```
+
+That has the same meaning as this:
+
+```clojure
+(type! :X {[:p1 :p2 :x] [required-key]
+           [:p1 :p2 :y :z] [required-key]
+           [:p1 :p2 :a :b :c] [required-key]})
+```
+
+... as you can see from this:
+
+```clojure
+user=> (checked :X {})
+[:p1 :p2 :a :b :c] must exist and be non-nil
+[:p1 :p2 :y :z] must exist and be non-nil
+[:p1 :p2 :x] must exist and be non-nil
+=> nil
+```
+
+It's important to note that the `even?` predicates are ignored:
+
+```clojure
+user=> (checked :X {:p1 {:p2 {:x 1
+                              :y {:z 1}
+                              :a {:b {:c 1}}}}})
+=> {:p1 {:p2 {:y {:z 1}, :x 1, :a {:b {:c 1}}}}}
+```
+
+As with maps, you can `include` another type to make all of its paths required:
+
+```clojure
+user=> (type! :A {:x even?
+              :y {:z even?}
+              [:a :b :c] even?})
+user=> (type! :X (requires [:p1 :p2 (includes :A)]))
+user=> (checked :X {})
+[:p1 :p2 :x] must exist and be non-nil
+[:p1 :p2 :y :z] must exist and be non-nil
+[:p1 :p2 :a :b :c] must exist and be non-nil
+nil
+
+```
+
+It's not at all clear to me that it's a good idea to include a type *T* that has paths that are not required, thus making them required in the including type. It's probably better to 
+
 ## Combining condensed type descriptions
