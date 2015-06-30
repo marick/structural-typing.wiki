@@ -13,12 +13,14 @@ Using the [[recommended setup]], `println` can be replaced with Timbre's `error`
 (ns my.types
   (:require [structural-typing.type :as type]
             [structural-typing.api.custom :as custom]
-            [taoensso.timbre :as timbre]))
+            [taoensso.timbre :as timbre])
+  (:use [structural-typing.type :exclude [checked]]))
+
 
 (def type-repo
-  (-> type/empty-type-repo
+  (-> empty-type-repo
       ...
-      (type/replace-error-handler
+      (replace-error-handler
        (custom/mkfn:apply-to-each-explanation #(timbre/error %)))))
 ```
 
@@ -57,9 +59,9 @@ The code looks like this:
   (log/error "Boundary type check failed"))
 
 (def type-repo
-  (-> type/empty-type-repo
+  (-> empty-type-repo
       ...
-      (type/replace-error-handler error-explainer)))
+      (replace-error-handler error-explainer)))
 
 ```
 
