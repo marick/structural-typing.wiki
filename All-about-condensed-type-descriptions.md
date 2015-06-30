@@ -54,7 +54,46 @@ Maps may be nested, in which case, they are flattened. The following are equival
 
 Previously defined types can be substituted in, as follows:
 
+```clojure
 (type! :Point {:x integer? :y integer?})
 (type! :Figure {:points ALL (includes :Point)})
+```
+
+This is just shorthand for nesting maps; it means exactly the same thing as nesting the definition of `:Point` at the place where it's included. 
 
 ## Vectors
+
+A vector is used as a shorthand way to mark paths as required. When supplied to `named` or `type!`, each element of the vector is treated as a path and converted into the appropriate map. For example, this:
+
+```clojure
+(type! :X [:x [:y :z]])
+```
+
+... means the same as:
+
+```clojure
+(type! :X {[:x] [required-key]
+           [:y :z] [required-key]})
+```
+
+The elements of the vector can also be paths with forks. This:
+
+```clojure
+(type! :X [:x [:a [:b1 :b2] :c]]) 
+```
+
+... is the same as this:
+
+```clojure
+(type! :X {[:x] [required-key]
+           [:a :b1 :c] [required-key]
+           [:a :b2 :c] [required-key]}
+```
+
+Three different kinds of semantics for the same syntax is... not ideal. For readability, you can replace the outermost brackets with `requires` and the forking brackets with `forks`:
+
+```clojure
+(type! :X (requires :x [:a (forks :b1 :b2) :c])) 
+```
+
+## Combining condensed type descriptions
