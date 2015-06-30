@@ -94,7 +94,8 @@ The elements of the vector can also be paths with forks. This:
 Three different kinds of semantics for the same syntax is... not ideal. For readability, you can replace the outermost brackets with `requires` and the forking brackets with `forks`:
 
 ```clojure
-(type! :X (requires :x [:a (forks :b1 :b2) :c])) 
+(type! :X (requires :x 
+                    [:a (forks :b1 :b2) :c])) 
 ```
 
 ## Combining condensed type descriptions
