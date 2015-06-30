@@ -1,4 +1,28 @@
-`named` and `type!` assemble their descriptions of a type from one or more *condensed type descriptions*. They come in two forms, maps and vectors. Maps associate predicates with *paths*. Vectors describe paths that must lead to a non-nil value. 
+`named` and `type!` produce, compile, and store *type descriptions*. Here is a type description:
+
+```clojure
+{[:x] [required integer?]
+ [:y] [required integer?]
+ [:rgb :r] [integer?]
+ [:rgb :g] [integer?]
+ [:rgb :b] [integer?]}
+```
+
+Type descriptions are maps from *paths* to sequences of predicates. Paths are the same as the ones processed by [Specter](https://github.com/nathanmarz/specter). At the moment, however, only keywords and Specter's `ALL` print nicely in diagnostic output.
+
+Type descriptions can be combined. When they are, the predicate sequences are concatenated. Thus the first two descriptions below combine into the third:
+
+```clojure
+{[:x] [required]}
+{[:x] [even?]}
+
+{[:x] [required even?]}
+```
+
+
+
+
+assemble their descriptions of a type from one or more *condensed type descriptions*. They come in two forms, maps and vectors. Maps associate predicates with *paths*. Vectors describe paths that must lead to a non-nil value. 
 
 ## Paths
 
@@ -17,7 +41,7 @@ An element of a path may be the special token `ALL`, which means that the previo
 
 There may be be multiple `ALL` tokens in the path. However, that currently makes the index suffix less useful. Given `[:a ALL :b ALL]`, you might see output of `[:a ALL :b ALL][2]`. It's up to you to work out which leaf value is third in `{:a [{:b []} {:b [1 2]} {:b [1 2 3]}]}`. 
 
-When expanded, paths are processed by [Specter](https://github.com/nathanmarz/specter). Any Specter path can be used. However, at the moment only keywords and `ALL` print nicely in the output.
+
 
 ## Maps
 
