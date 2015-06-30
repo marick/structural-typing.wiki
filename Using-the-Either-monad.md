@@ -8,13 +8,14 @@ Here's a simple example, using the [[recommended setup]]:
 (ns my.types
   (:require [structural-typing.type :as type]
             [structural-typing.api.custom :as custom]
-            [blancas.morph.monads :as m]))
+            [blancas.morph.monads :as m])
+  (:use [structural-typing.type :exclude [checked]]))
 
 (def type-repo
-  (-> type/empty-type-repo
+  (-> empty-type-repo
       ...
-      (type/replace-success-handler m/right)
-      (type/replace-error-handler 
+      (replace-success-handler m/right)
+      (replace-error-handler 
         (custom/mkfn:apply-to-explanation-collection m/left))))
 
 ```
@@ -24,6 +25,7 @@ Now `checked` applied to a valid candidate will no longer return it. Instead, it
 The case of a type failure is a little more complicated. The `checked` function produces a collection of [oopsies](http://marick.github.io/structural-typing/structural-typing.oopsie.html). Each of them is about a particular predicate's reason for returning a falsey value. The code above converts the collection of oopsies into a collection of [explanations](http://marick.github.io/structural-typing/structural-typing.api.defaults.html#var-default-predicate-explainer) and then wraps them in a Left. 
 
 ```clojure
+user=> (require '[my.types :as type])
 user=> (type/checked :Point {:x 1, :y 2})
 Right {:y 2, :x 1}
 user=> (type/checked :Point {:x "1"})
@@ -54,15 +56,15 @@ That's annoying because we've lost track of which of the original map arguments 
   (cons (:whole-value (first oopsies))
         (custom/explanations oopsies)))
 
-(def type-repo (-> type/empty-type-repo
+(def type-repo (-> empty-type-repo
                    ...
-                   (type/replace-error-handler (comp m/left add-whole-value))
-                   (type/replace-success-handler m/right)))
+                   (replace-error-handler (comp m/left add-whole-value))
+                   (replace-success-handler m/right)))
 ```
 Since each oopsie contains the original `:whole-value`, and since the error handler is only called when there's more than one oopsie, that code works:
 
 ```clojure
-user=> (def result (map #(type2/checked :Point %)
+user=> (def result (map #(type/checked :Point %)
                     [{:x 1} {:y 2} {:x 1 :y 2} {:x 1 :y 2 :color "red"} {:x "1"}]))
 user=> (map pprint (m/lefts result))
 ({:x 1} ":y must exist and be non-nil")
