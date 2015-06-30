@@ -17,8 +17,44 @@ An element of a path may be the special token `ALL`, which means that the previo
 
 There may be be multiple `ALL` tokens in the path. However, that currently makes the index suffix less useful. Given `[:a ALL :b ALL]`, you might see output of `[:a ALL :b ALL][2]`. It's up to you to work out which leaf value is third in `{:a [{:b []} {:b [1 2]} {:b [1 2 3]}]}`. 
 
-Predicates filter leaf values. ....
+When expanded, paths are processed by [Specter](https://github.com/nathanmarz/specter). Any Specter path can be used. However, at the moment only keywords and `ALL` print nicely in the output.
 
 ## Maps
+
+A full type description is a single-level map from paths to a sequence of predicates:
+
+```clojure
+{[:color] [string?]
+ [:points ALL :x] [required-key integer?]
+ [:points ALL :y] [required-key integer?]}
+```
+
+For convenience, single-element paths and predicate sequences can be condensed to an atom:
+
+```clojure
+{:color string? ...}
+```
+
+Forks in paths can be used:
+
+```clojure
+user=> (type! :Figure {[:points ALL [:x :y] [required-key integer?]})
+user=> (type/checked :Figure {:points [{:x "1"}]})
+[:points ALL :y] must exist and be non-nil
+[:points ALL :x] should be `integer?`; it is `"1"`
+=> nil
+```
+
+Maps may be nested, in which case, they are flattened. The following are equivalent:
+
+```clojure
+{:point {:x  odd?,         :y  even?}}
+{[:point :x] odd?, [:point :y] even?}
+```
+
+Previously defined types can be substituted in, as follows:
+
+(type! :Point {:x integer? :y integer?})
+(type! :Figure {:points ALL (includes :Point)})
 
 ## Vectors
