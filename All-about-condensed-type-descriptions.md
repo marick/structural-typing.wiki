@@ -19,12 +19,44 @@ Type descriptions can be combined. When they are, the predicate sequences are co
 {[:x] [required even?]}
 ```
 
+*Condensed type descriptions* are terser or more usable ways to create other type descriptions. For example, singleton paths or predicate sequences can be replaced by their single element. The following two are equivalent:
 
+```clojure
+{[:x] [even?]}
+{ :x   even? }
+```
 
+Whereas type descriptions are flat structures, condensed type descriptions can be nested:
 
-assemble their descriptions of a type from one or more *condensed type descriptions*. They come in two forms, maps and vectors. Maps associate predicates with *paths*. Vectors describe paths that must lead to a non-nil value. 
+```clojure
+{[:refpoint :x] [integer?]
+ [:refpoint :y] [integer?]}
 
-## Paths
+{:refpoint {:x integer? 
+            :y integer?}}
+```
+
+This nesting allows type descriptions to refer to earlier ones:
+
+```clojure
+(type! :Point {:x integer? :y integer?})
+(type! :X {:refpoint (includes :Point)}
+          {:refpoint {:color integer?}})
+```
+
+Paths whose endpoints use the same predicates can be merged. The following is the same as the two descriptions above:
+
+```clojure
+{[:point [:x :y]] integer?}
+```
+
+For values that are unconstrained except that they must exist, you can avoid repeatedly typing `required-key` by listing the required keys in a vector:
+
+```clojure
+(type! :Point [:x :y] {:x integer? :y integer?})
+```
+
+## Condensed paths
 
 The simplest path is a single keyword. It is the same as a vector containing that keyword.
 
@@ -40,8 +72,6 @@ An element of a path may be the special token `ALL`, which means that the previo
 * Given `{:a [1 2]}`, `[:a ALL]` represents `[:a][0]` (with value `1`) and `[:a][1]` (with value `2`).
 
 There may be be multiple `ALL` tokens in the path. However, that currently makes the index suffix less useful. Given `[:a ALL :b ALL]`, you might see output of `[:a ALL :b ALL][2]`. It's up to you to work out which leaf value is third in `{:a [{:b []} {:b [1 2]} {:b [1 2 3]}]}`. 
-
-
 
 ## Maps
 
