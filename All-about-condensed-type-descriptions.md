@@ -38,8 +38,9 @@ For convenience, single-element paths and predicate sequences can be condensed t
 Forks in paths can be used:
 
 ```clojure
-user=> (type! :Figure {[:points ALL [:x :y] [required-key integer?]})
-user=> (type/checked :Figure {:points [{:x "1"}]})
+(use '[structural-typing type global-type])
+user=> (type! :Figure {[:points ALL [:x :y]] [required-key integer?]})
+user=> (checked :Figure {:points [{:x "1"}]})
 [:points ALL :y] must exist and be non-nil
 [:points ALL :x] should be `integer?`; it is `"1"`
 => nil
