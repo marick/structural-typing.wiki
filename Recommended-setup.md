@@ -1,15 +1,20 @@
-In keeping with the general principle of hiding libraries behind [facades](https://en.wikipedia.org/wiki/Facade_pattern), I recommend you have one `types.clj` file for your project. It can look like this:
+In keeping with the general principle of hiding libraries behind [facades](https://en.wikipedia.org/wiki/Facade_pattern), I recommend you have one `types.clj` file for your project. It will redefine `types/checked` to refer to your type repo.
+
+It can look like this:
 
 ```clojure
 (ns my.types
   (:require [structural-typing.type :as type]
-            ...))
+            ...)
+  ;; I know it's unfashionable, but in this case a separate `use` is clearer than :refer :all
+  (:use [structural-typing.type :exclude [checked]]))
+
 
 (def type-repo
-  (-> type/empty-type-repo
-      (type/named :Point
-                  (type/requires :x :y)
-                  {:x integer? :y integer?})
+  (-> empty-type-repo
+      (named :Point
+             (requires :x :y)
+             {:x integer? :y integer?})
 
       ...))
 
