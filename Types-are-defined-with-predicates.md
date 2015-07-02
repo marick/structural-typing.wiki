@@ -1,23 +1,22 @@
-A types is defined by:
+A type is defined by:
 
 1. Naming one or more [[paths|All about condensed type descriptions]] into a structure.
-2. Associating each path with one or more predicates that each must be true of the value at the end of a path.
+2. Associating each path with one or more predicates that each must be true of the value at the end of the path.
 
 At type-definition time, predicates are wrapped in a function that preserves the original behavior except when:
 
-* the predicate would be called on `nil`. In this case, the wrapper returns `true`. That's why all predicates except for `required-key` are optional.
-* the predicate throws an exception. In this case, the wrapper returns `false`.
+* the predicate would be called on `nil`. In that case, the wrapper returns `true`. That's why all predicates except for `required-key` are optional.
+* the predicate throws an exception. In that case, the wrapper returns `false`.
 
-At type-check time, a predicate that produces a falsey value is converted into an [oopsie](http://marick.github.io/structural-typing/structural-typing.oopsie.html). Within that structure, three keys refer to the predicate: 
+At type-check time, a predicate that produces a falsey value is converted into an [oopsie](http://marick.github.io/structural-typing/structural-typing.oopsie.html). Within the oopsie, three keys refer to the predicate: 
 
 * **predicate**: the original predicate (any callable)
 * **predicate-string**: a friendly string, such as `even?` instead
   of `#<core$even_QMARK_ clojure.core$even_QMARK_@47a01b6e>`
 * **predicate-explainer**: The explainer function associated with the
-  predicate. It is applied to the oopsie. It usually produces a string, 
-  but it could produce anything that your custom failure handler handles.
+  predicate. It converts the oopsie into a friendlier form (typically a string).
 
-The two latter keys can be changed for a particular use of a predicate.
+Predicates can be wrapped so that they provide different values for the last two keys.
 
 ### predicate-string
 
@@ -25,8 +24,10 @@ You change the `predicate-string` with the `show-as` function. That's useful whe
 predicate is defined on the fly:
 
 ```clojure
-user=> (global/type! :Address {:name (->> #(<= % 10) (type/show-as "short-string"))})
-user=> (type/checked :Address {:name "lllllllllllllllllllllllll"})
+user=> (type! :Address 
+              {:name (show-as "short string" #(<= % 10))})
+
+user=> (checked :Address {:name "lllllllllllllllllllllllll"})
 :name should be `short-string`; it is `"lllllllllllllllllllllllll"`
 => nil
 ```
