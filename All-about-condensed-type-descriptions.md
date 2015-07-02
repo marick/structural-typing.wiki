@@ -102,7 +102,7 @@ It's up to you to figure which element is the 4th. (No fair just looking for the
 
 ## Maps
 
-A full type description is a single-level map from paths to a sequence of predicates:
+Internally, a type description must be a single-level map from paths to a sequence of predicates:
 
 ```clojure
 {[:color] [string?]
@@ -113,13 +113,13 @@ A full type description is a single-level map from paths to a sequence of predic
 For convenience, single-element paths and predicate sequences can be condensed to an atom:
 
 ```clojure
-{:color string? ...}
+{:color string? 
+ ...}
 ```
 
-Forks in paths can be used:
+Forking paths can be used:
 
 ```clojure
-(use '[structural-typing type global-type])
 user=> (type! :Figure {[:points ALL [:x :y]] [required-key integer?]})
 user=> (checked :Figure {:points [{:x "1"}]})
 [:points ALL :y] must exist and be non-nil
