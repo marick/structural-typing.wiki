@@ -3,7 +3,7 @@
 
 This library's default behavior is to print explanations of type errors to standard output via `println`. That's pretty bare-bones. You may want to use a logging library of some sort. This page shows how to integrate [Timbre](https://github.com/ptaoussanis/timbre).
 
-The `checked` function produces a collection of [oopsies](http://marick.github.io/structural-typing/structural-typing.oopsie.html). Each of them is about a particular predicate's reason for returning a falsey value. That collection is passed to a *error handler* that converts the oopsies into [explanations](http://marick.github.io/structural-typing/structural-typing.api.defaults.html#var-default-predicate-explainer) and then does something with them. 
+The `checked` function produces a collection of [oopsies](http://marick.github.io/structural-typing/structural-typing.oopsie.html). Each of them is about a particular predicate's reason for returning a falsey value. That collection is passed to a *error handler* that converts the oopsies into [explanations](http://marick.github.io/structural-typing/structural-typing.api.custom.html#var-explanations) and then does something with them. 
 
 You override the [default error handler](http://marick.github.io/structural-typing/structural-typing.api.defaults.html#var-throwing-error-handler) with either [structural-typing.global-type/on-error!](http://marick.github.io/structural-typing/structural-typing.global-type.html#var-on-error.21) or [structural-typing.type/replace-error-handler](http://marick.github.io/structural-typing/structural-typing.type.html#var-replace-error-handler). 
 
