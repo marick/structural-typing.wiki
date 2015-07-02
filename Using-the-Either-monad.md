@@ -49,7 +49,7 @@ user=> (map pprint (m/lefts result))
 (nil nil nil)
 ```
 
-That's annoying because we've lost track of which of the original map arguments were invalid. We'd rather that the original value included in the `Left`. That's done like this:
+That's annoying because we've lost track of which of the original hashmaps were invalid. We'd rather that the original value were included in the `Left`. That's done like this:
 
 ```clojure
 (defn add-whole-value [oopsies]
