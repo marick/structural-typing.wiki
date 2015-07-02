@@ -39,6 +39,12 @@ An element of a path may be a vector, called a *fork*. The fork converts a singl
      [:a :b2 :c2]
 ```
 
+If you're the sort of person who likes words, you can use `forks` instead of the explicit vector:
+
+```clojure
+[:a (forks :b1 :b2) (forks :c1 :c2)]
+```
+
 An element of a path may be the special token `ALL`, which means that the previous key has a collection as its value. The path is forked into paths, one for each collection value. When displayed, the index of the collection value is appended.
 
 ```clojure
@@ -111,7 +117,7 @@ In particular, no reference to the signifier `:Point` remains in the processed m
 
 ## Vectors
 
-A vector is used as a shorthand way to mark paths as required. When supplied to `named` or `type!`, each element of the vector is treated as a path and converted into the appropriate map. For example, this:
+A vector is used as a shorthand way to mark paths as required. When supplied to `named` or `type!`, each element of the vector is treated as a condensed path and converted into the appropriate map. For example, this:
 
 ```clojure
 (type! :X [:x [:y :z]])
@@ -122,6 +128,12 @@ A vector is used as a shorthand way to mark paths as required. When supplied to 
 ```clojure
 (type! :X {[:x] [required-key]
            [:y :z] [required-key]})
+```
+
+I personally find the vectors within vectors unsightly. I use `requires` instead:
+
+```clojure
+(type! :X (requires :x [:y :z]))
 ```
 
 The elements of the vector can also be paths with forks. This:
