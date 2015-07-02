@@ -1,8 +1,8 @@
 `named` and `type!` produce, compile, and store *type descriptions*. Here is a type description:
 
 ```clojure
-{[:x] [required integer?]
- [:y] [required integer?]
+{[:x] [required-key integer?]
+ [:y] [required-key integer?]
  [:rgb :r] [integer?]
  [:rgb :g] [integer?]
  [:rgb :b] [integer?]}
@@ -13,10 +13,10 @@ Type descriptions are maps from *paths* to sequences of predicates. Paths are th
 Type descriptions can be combined. When they are, the predicate sequences are concatenated. Thus the first two descriptions below combine into the third:
 
 ```clojure
-{[:x] [required]}
+{[:x] [required-key]}
 {[:x] [even?]}
 
-{[:x] [required even?]}
+{[:x] [required-key even?]}
 ```
 
 *Condensed type descriptions* are terser or more usable ways to create other type descriptions. For example, singleton paths or predicate sequences can be replaced by their single element. The following two are equivalent:
@@ -47,14 +47,22 @@ This nesting allows type descriptions to refer to earlier ones:
 Paths whose endpoints use the same predicates can be merged. The following is the same as the two descriptions above:
 
 ```clojure
-{[:point [:x :y]] integer?}
+{[:refpoint [:x :y]] integer?}
 ```
 
 For values that are unconstrained except that they must exist, you can avoid repeatedly typing `required-key` by listing the required keys in a vector:
 
 ```clojure
-(type! :Point [:x :y] {:x integer? :y integer?})
+(type! :Point [:x :y])
 ```
+
+That allows type descriptions to be in two parts: one about what keys are required, one about properties to check on keys that exist (whether or not they're required).
+
+```clojure
+(type! :Point [:x :y] {:x integer? :y integer?, :color string?})
+```
+
+
 
 ## Condensed paths
 
