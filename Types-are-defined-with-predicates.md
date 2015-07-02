@@ -55,12 +55,14 @@ user=> (def good-password? (->> (partial re-find #"\d")
                                 (explain-with 
                                    (fn [oopsie] 
                                      (format "%s should contain a digit" 
-                                             (custom/friendly-path oopsie)))))))
+                                             (custom/friendly-path oopsie))))))
 user=> (type! :Account {:password good-password?})
 user=> (checked :Account {:password "foo"})
 :password should contain a digit
 => nil
 ```
+
+Note the use of `->>` rather than the more typical `->`. Like `show-as`, `explain-with` takes the predicate as the second argument.
 
 See the [predicates](http://marick.github.io/structural-typing/structural-typing.api.predicates.html) and [custom](http://marick.github.io/structural-typing/structural-typing.api.custom.html) namespaces for examples of–and utilities for–defining predicates. 
 
