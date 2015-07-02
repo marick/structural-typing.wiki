@@ -32,32 +32,32 @@ user=> (checked :Address {:name "lllllllllllllllllllllllll"})
 => nil
 ```
 
-(Note the use of `->>` instead of the more common `->`.)
-
 `show-as` doesn't change the behavior of the predicate. All it does is assoc metadata. 
 
 ### predicate-explainer
 
-Suppose you want to reject passwords without numeric characters. You might want to log the error, but you probably don't want to include the bad password in the log (because you know the user is just going to replace an `l` with a `1` or do something equally guessable). This predicate doesn't suffice:
+Suppose you want to reject passwords without numeric characters. You might want to log the error, but the following would be bad: 
 
 ```clojure
 user=> (def good-password? (partial re-find #"\d"))
-user=> (global/type! :Account {:password good-password?})
-user=> (type/checked :Account {:password "foo"})
-:password should be `your custom predicate`; it is `"foo"`
+user=> (type! :Account {:password good-password?})
+user=> (checked :Account {:password "fool"})
+:password should be `your custom predicate`; it is `"fool"`
 => nil
 ```
 
-Not only does it spill the password into the log, it also has a not-so-good name for the predicate. (If I'd used `defn` instead of `def`, it would have been able to deduce a better name.) Both problems are fixed like this:
+It's bad because you know and I know and everybody knows the user will respond to the rejection by replacing an `l` with a `1` or doing something equally guessable. So we shouldn't include the bad value in the log.
+
+Not only does the default spill the password into the log, it also has a not-so-good name for the predicate. (If I'd used `defn` instead of `def` to create `good-password?`, it would have been able to deduce a better name.) Both problems are fixed like this:
 
 ```clojure
 user=> (def good-password? (->> (partial re-find #"\d")
-                                (type/explain-with 
+                                (explain-with 
                                    (fn [oopsie] 
                                      (format "%s should contain a digit" 
                                              (custom/friendly-path oopsie)))))))
-user=> (global/type! :Account {:password good-password?})
-user=> (type/checked :Account {:password "foo"})
+user=> (type! :Account {:password good-password?})
+user=> (checked :Account {:password "foo"})
 :password should contain a digit
 => nil
 ```
@@ -66,4 +66,4 @@ See the [predicates](http://marick.github.io/structural-typing/structural-typing
 
 ### Custom predicates
 
-There's no implementation difference between supplying a custom name or explainer function to a predicate in a type definition and creating a custom, well-explained predicate for use in many type definitions. You use `show-as` and `explain-with` in each case.  
+The previous examples wrapped predicates for a single use. But the same predicates can be given names, stashed in some namespace, and used in many different type descriptions. There's no need for a custom `def-custom-predicate` macro.
