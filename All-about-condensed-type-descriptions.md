@@ -106,6 +106,8 @@ Previously defined types can be substituted in, as follows:
 (type! :Figure {[:points ALL] (includes :Point)})
 ```
 
+(The name `includes` is supposed to remind you that the map expected in that position may have keys beyond what `:Point` requires.)
+
 This is just shorthand for nesting maps; it means exactly the same thing as nesting the definition of `:Point` at the place where it's included: 
 
 ```clojure
@@ -157,57 +159,58 @@ In such a case, I'd *definitely* use `forks` and `requires`:
                     [:a (forks :b1 :b2) :c])) 
 ```
 
-You can include a map within one of the required-element paths, as long as it is in the last position. That means that the paths of that map are required; all other predicates are ignored. Here's an example:
+### An iffy vector feature
+
+I'm not sure if this notation is a good idea, but I offer it for your consideration. Let's return to `:Point`:
 
 ```clojure
-(def kvs {:x even?
-          :y {:z even?}
-          [:a :b :c] even?})
-(type! :X (requires [:p1 :p2 kvs]))
+(type! :Point
+       [requires :x :y]
+       {:x integer? :y integer?})
 ```
 
-That has the same meaning as this:
+Suppose we want to define a `:Line` type that has two points and a required color. Here's one way:
 
 ```clojure
-(type! :X {[:p1 :p2 :x] [required-key]
-           [:p1 :p2 :y :z] [required-key]
-           [:p1 :p2 :a :b :c] [required-key]})
+(type! :Line
+       [:start :end :color]
+       {:color string?
+        :start (includes :Point)
+        :end (includes :Point)})
 ```
 
-... as you can see from this:
+To my mind, there's a difference between `:start` (or `:end`) and `:color`. With the former, we're saying we're requiring something we already know about. With the latter, we're constraining a new field. It seems perhaps that the "old news" should be confined to the vector. We can do that by adding the `:Point` definition to the end of a path:
 
 ```clojure
-user=> (checked :X {})
-[:p1 :p2 :a :b :c] must exist and be non-nil
-[:p1 :p2 :y :z] must exist and be non-nil
-[:p1 :p2 :x] must exist and be non-nil
-=> nil
+(type! :Line
+       (requires [:start (includes :Point)]
+                 [:end (includes :Point)]
+                 :color)
+       {:color string?})
 ```
 
-It's important to note that the `even?` predicates are ignored:
+A map-terminated path inside a vector-style condensed description splits into two condensed descriptions. The clause `(requires [<path-elt>... <map>])` expands into these two:
 
 ```clojure
-user=> (checked :X {:p1 {:p2 {:x 1
-                              :y {:z 1}
-                              :a {:b {:c 1}}}}})
-=> {:p1 {:p2 {:y {:z 1}, :x 1, :a {:b {:c 1}}}}}
+(requires [<path-elt>...])
+{[<path-elt>..] <map>}
 ```
 
-As with maps, you can `include` another type to make all of its paths required:
+The case for this notation is perhaps a bit more compelling when defining a colorful `:Figure` made up of a collection of points:
+
+```
+(type! :Figure 
+       (requires :color
+                 [:points ALL (includes :Point)])
+       {:color string?})
+```
+
+Frankly, there's a case to be made to forget all the vector description nonsense and just use maps throughout:
 
 ```clojure
-user=> (type! :A {:x even?
-              :y {:z even?}
-              [:a :b :c] even?})
-user=> (type! :X (requires [:p1 :p2 (includes :A)]))
-user=> (checked :X {})
-[:p1 :p2 :x] must exist and be non-nil
-[:p1 :p2 :y :z] must exist and be non-nil
-[:p1 :p2 :a :b :c] must exist and be non-nil
-nil
-
+(type! :Figure
+       {:color [required-key string?]
+        [:points ALL] [required-key (includes :Point)]})
 ```
 
-It's not at all clear to me that it's a good idea to include a type *T* that has paths that are not required, thus making them required in the including type. It's probably better to 
-
-## Combining condensed type descriptions
+You pays your money, and you takes your chance.
