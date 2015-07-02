@@ -5,7 +5,7 @@ This library's default behavior is to print explanations of type errors to stand
 
 The `checked` function produces a collection of [oopsies](http://marick.github.io/structural-typing/structural-typing.oopsie.html). Each of them is about a particular predicate's reason for returning a falsey value. That collection is passed to a *error handler* that converts the oopsies into [explanations](http://marick.github.io/structural-typing/structural-typing.api.custom.html#var-explanations) and then does something with them. 
 
-You override the [default error handler](http://marick.github.io/structural-typing/structural-typing.api.defaults.html#var-throwing-error-handler) with either [structural-typing.global-type/on-error!](http://marick.github.io/structural-typing/structural-typing.global-type.html#var-on-error.21) or [structural-typing.type/replace-error-handler](http://marick.github.io/structural-typing/structural-typing.type.html#var-replace-error-handler). 
+You override the [default error handler](http://marick.github.io/structural-typing/structural-typing.api.defaults.html#var-default-error-handler) with either [structural-typing.global-type/on-error!](http://marick.github.io/structural-typing/structural-typing.global-type.html#var-on-error.21) or [structural-typing.type/replace-error-handler](http://marick.github.io/structural-typing/structural-typing.type.html#var-replace-error-handler). 
 
 Using the [[recommended setup]], `println` can be replaced with Timbre's `error` like this:
 
@@ -40,7 +40,7 @@ Notice that the return value is still `nil`, which [mkfn:apply-to-each-explanati
 
 -----------------
 
-When I look at logs, I like to see both the entire value that provoked the error and a stack trace that tells me where in the code it happened. To satisfy me, we'll do the following for any type-check failure:
+When I look at logs, I like to see both the entire value that provoked the error and also a stack trace that tells me where in the code it happened. To satisfy me, we'll do the following for any type error:
 
 * Print the original value at the info level.
 * Print each explanation, also at the info level.
@@ -51,12 +51,17 @@ The code looks like this:
 ```clojure
 (timbre/set-level! :info)
 
+(def pprint-to-string #(with-out-str pprint %))
+
 (defn error-explainer [oopsies]
-  (log/info "While checking this:")
-  ;; `trimr` gets rid of the trailing newline `pprint` adds.
-  (log/info (str/trimr (with-out-str (pprint (:whole-value (first oopsies))))))
-  (doseq [e (custom/explanations oopsies)] (log/info e))
-  (log/error "Boundary type check failed"))
+  (timbre/info "While checking this:")
+  (-> (first oopsies) ; the error handler is always given at least one oopsie.
+      :whole-value    ; the original candidate being checked
+      pprint-to-string
+      str/trimr       ; be tidy by getting rid of pprint's trailing newline
+      timbre/info)
+  (doseq [e (custom/explanations oopsies)] (timbre/info e))
+  (timbre/error "Boundary type check failed"))
 
 (def type-repo
   (-> empty-type-repo
@@ -65,9 +70,7 @@ The code looks like this:
 
 ```
 
-Notice that every one of the oopsies has the `:whole-value` of the original candidate value. (The error handler will never be called unless there's at least one oopsie.)
-
-Notice also that [explanations](http://marick.github.io/structural-typing/structural-typing.api.custom.html#var-explanations) will produces the text appropriate to each oopsie's predicate. 
+Notice that [explanations](http://marick.github.io/structural-typing/structural-typing.api.custom.html#var-explanations) is used to produce the text appropriate to each oopsie's predicate. 
 
 The result of the above is this:
 
