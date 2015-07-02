@@ -39,7 +39,7 @@ Then use it from other namespaces:
 ```clojure
 (defn frob [payload]
    (monad-let [validated (type/checked :Point payload)
-               triangle (form-triangle)
+               triangle (form-triangle validated)
                ...]
      (right ...)))
 ```
