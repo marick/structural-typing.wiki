@@ -1,4 +1,7 @@
-Types are defined by associating one or more predicates with [[paths|All about condensed type descriptions]] into structures. 
+A types is defined by:
+
+1. Naming one or more [[paths|All about condensed type descriptions]] into a structure.
+2. Associating each path with one or more predicates that each must be true of the value at the end of a path.
 
 At type-definition time, predicates are wrapped in a function that preserves the original behavior except when:
 
