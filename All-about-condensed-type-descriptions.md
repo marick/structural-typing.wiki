@@ -19,53 +19,12 @@ Type descriptions can be combined. When they are, the predicate sequences are co
 {[:x] [required-key even?]}
 ```
 
-*Condensed type descriptions* are terser or more usable ways to create other type descriptions. For example, singleton paths or predicate sequences can be replaced by their single element. The following two are equivalent:
+*Condensed type descriptions* are terser or more usable ways to create other type descriptions. A condensed type description can be a *vector* that abbreviates the description of required types. It may also be a *condensed map* that contains *condensed paths* as keys.
 
-```clojure
-{[:x] [even?]}
-{ :x   even? }
-```
-
-Whereas type descriptions are flat structures, condensed type descriptions can be nested:
-
-```clojure
-{[:refpoint :x] [integer?]
- [:refpoint :y] [integer?]}
-
-{:refpoint {:x integer? 
-            :y integer?}}
-```
-
-This nesting allows type descriptions to refer to earlier ones:
-
-```clojure
-(type! :Point {:x integer? :y integer?})
-(type! :X {:refpoint (includes :Point)}
-          {:refpoint {:color integer?}})
-```
-
-Paths whose endpoints use the same predicates can be merged. The following is the same as the two descriptions above:
-
-```clojure
-{[:refpoint [:x :y]] integer?}
-```
-
-For values that are unconstrained except that they must exist, you can avoid repeatedly typing `required-key` by listing the required keys in a vector:
-
-```clojure
-(type! :Point [:x :y])
-```
-
-That allows type descriptions to be in two parts: one about what keys are required, one about properties to check on keys that exist (whether or not they're required).
-
-```clojure
-(type! :Point [:x :y] 
-              {:x integer? :y integer?, :color string?})
-```
 
 ## Condensed paths
 
-The simplest path is a single keyword. It is the same as a vector containing that keyword.
+The simplest condensed path is a single keyword. It is the same as a vector containing that keyword.
 
 A sequence of keywords has the same meaning as the second argument to `get-in`. 
 
