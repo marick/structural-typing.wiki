@@ -97,10 +97,17 @@ Previously defined types can be substituted in, as follows:
 
 ```clojure
 (type! :Point {:x integer? :y integer?})
-(type! :Figure {:points ALL (includes :Point)})
+(type! :Figure {[:points ALL] (includes :Point)})
 ```
 
-This is just shorthand for nesting maps; it means exactly the same thing as nesting the definition of `:Point` at the place where it's included. 
+This is just shorthand for nesting maps; it means exactly the same thing as nesting the definition of `:Point` at the place where it's included: 
+
+```clojure
+(type! :Figure {[:points ALL] {:x integer? :y integer?}})
+```
+
+In particular, no reference to the signifier `:Point` remains in the processed map.
+
 
 ## Vectors
 
