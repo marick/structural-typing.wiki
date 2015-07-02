@@ -83,10 +83,22 @@ An element of a path may be a vector, called a *fork*. The fork converts a singl
 An element of a path may be the special token `ALL`, which means that the previous key has a collection as its value. The path is forked into paths, one for each collection value. When displayed, the index of the collection value is appended.
 
 ```clojure
+user=> (type! :A-has-evens {[:a ALL] even?})
+user=> (checked :A-has-evens {:a [1 2]})
+[:a ALL][0] should be `even?`; it is `1`
+=> nil
+```
 
-* Given `{:a [1 2]}`, `[:a ALL]` represents `[:a][0]` (with value `1`) and `[:a][1]` (with value `2`).
+There may be be multiple `ALL` tokens in the path. However, that currently makes the index suffix less useful. The reason is that [Specter](https://github.com/nathanmarz/specter) delivers all leafs matching the path but no information about how it "got to" a particular leaf. So only one index is printed even when the path traverses more than one collection. Consider this:
 
-There may be be multiple `ALL` tokens in the path. However, that currently makes the index suffix less useful. Given `[:a ALL :b ALL]`, you might see output of `[:a ALL :b ALL][2]`. It's up to you to work out which leaf value is third in `{:a [{:b []} {:b [1 2]} {:b [1 2 3]}]}`. 
+```clojure
+user=> (type! :DoubleNested {[:a ALL :b ALL] even?})
+user=> (checked :DoubleNested {:a [{:b [4 8]} {:b [0 2]} {:b [1 2 4]}]})
+[:a ALL :b ALL][4] should be `even?`; it is `1`
+=> nil
+```
+
+It's up to you to figure which element is the 4th. (No fair just looking for the odd one!)
 
 ## Maps
 
