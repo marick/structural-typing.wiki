@@ -75,7 +75,7 @@ Internally, a type description must be a single-level map from paths to a sequen
  [:points ALL :y] [required-key integer?]}
 ```
 
-For convenience, single-element paths and predicate sequences can be condensed to an atom:
+For your external convenience, single-element paths and predicate sequences can be condensed to an atom:
 
 ```clojure
 {:color string? 
@@ -108,7 +108,7 @@ Previously defined types can be substituted in, as follows:
 
 (The name `includes` is supposed to remind you that the map expected in that position may have keys beyond what `:Point` requires.)
 
-This is just shorthand for nesting maps; it means exactly the same thing as nesting the definition of `:Point` at the place where it's included: 
+Type substitution is just shorthand for nesting maps; it means exactly the same thing as nesting the definition of `:Point` at the place where it's included: 
 
 ```clojure
 (type! :Figure {[:points ALL] {:x integer? :y integer?}})
@@ -158,4 +158,22 @@ In such a case, I'd *definitely* use `forks` and `requires`:
 (type! :X (requires :x 
                     [:a (forks :b1 :b2) :c])) 
 ```
+
+Vectors can be combined with maps. This:
+
+```clojure
+(type! :Point 
+       (requires :x :y :color)
+       {[(forks :x :y)] integer?})
+```
+
+... is the same as this:
+
+```clojure
+(type! :Point
+       {[:x] [required-key integer?]
+        [:y] [required-key integer?]
+        [:color] [required-key]})
+```
+
 
