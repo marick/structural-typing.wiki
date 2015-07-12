@@ -1,3 +1,5 @@
+The meaning of paths like `[:a ALL :b ALL :c}` is supposed to be unsurprising. If you're ever surprised, this may help.
+
 Suppose you have this type:
 
 ```clojure
