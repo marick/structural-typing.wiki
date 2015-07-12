@@ -39,7 +39,7 @@ user=> (checked :Path2 {})
 => nil
 ```
 
-... it's valid for an intermediate array to be empty, because `ALL` include "none":
+... it's valid for an intermediate array to be empty, because `ALL` includes "none":
 
 ```clojure
 user=> (checked :Path2 {:a [{:b []}]})
