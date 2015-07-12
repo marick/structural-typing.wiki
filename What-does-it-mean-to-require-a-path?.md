@@ -42,10 +42,11 @@ user=> (checked :Path2 {})
 ... it's valid for an intermediate array to be empty, because `ALL` includes "none":
 
 ```clojure
-user=> (checked :Path2 {:a [{:b []}]})
-=> {:a [{:b []}]}
 user=> (checked :Path2 {:a []})
 => {:a []}
+user=> (checked :Path2 {:a [{:b []}]})
+=> {:a [{:b []}]}
+
 ```
 
 So read `(type! :Path2 {[:a ALL :b ALL :c] required-key})` this way:
