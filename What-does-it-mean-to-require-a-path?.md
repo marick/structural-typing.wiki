@@ -31,7 +31,7 @@ user=> (checked :Path2 {:a [{:b [{:Z 1}]}]})
 => nil
 ```
 
-However, there's a slight wrinkle. While a key that precedes `ALL` may be omitted, since `ALL` includes "none":
+However, there's a slight wrinkle. While a key that precedes `ALL` may not be omitted:
 
 ```clojure
 user=> (checked :Path2 {})
@@ -39,7 +39,7 @@ user=> (checked :Path2 {})
 => nil
 ```
 
-... it's valid for an intermediate array to be empty:
+... it's valid for an intermediate array to be empty, because `ALL` include "none":
 
 ```clojure
 user=> (checked :Path2 {:a [{:b []}]})
