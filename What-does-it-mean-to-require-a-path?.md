@@ -31,7 +31,7 @@ user=> (checked :Path2 {:a [{:b [{:Z 1}]}]})
 => nil
 ```
 
-However, there's a slight wrinkle. While a key that precedes `ALL` may not be omitted:
+However, there's a slight wrinkle. While a key that precedes `ALL` may **not** be omitted:
 
 ```clojure
 user=> (checked :Path2 {})
