@@ -93,3 +93,16 @@ user=> (checked :Nesty {:x [ {:y 1} ]})
 ```
 
 That's not a perfect error message since it refers to index 0 of a map (the second 0). But it's good enough, I think.
+
+### Predicates
+
+Predicates in pathcs can be used to filter potential values. Here's how to constrain even and odd numbers differently:
+
+```clojure
+user=> (type! :Odder {[ALL even?] neg?, [ALL odd?] pos?})
+user=> (checked :Odder [4 -3 2 -1])
+[0 even?] should be `neg?`; it is `4`
+[2 even?] should be `neg?`; it is `2`
+[1 odd?] should be `pos?`; it is `-3`
+[3 odd?] should be `pos?`; it is `-1`
+```
