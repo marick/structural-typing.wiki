@@ -8,7 +8,7 @@
  [:rgb :b] [integer?]}
 ```
 
-Type descriptions are maps from *paths* to sequences of predicates. Paths are derived from those in [Specter](https://github.com/nathanmarz/specter), but only [[some of Specter's path elements are supported|what can be in a path element]].
+Type descriptions are maps from *paths* to sequences of predicates. Paths are derived from those in [Specter](https://github.com/nathanmarz/specter), but only [[some of Specter's path elements are supported|what can be in a path]].
 
 Type descriptions can be combined. When they are, the predicate sequences are concatenated. Thus the first two descriptions below combine into the third:
 
@@ -69,8 +69,8 @@ Forking paths can be used:
 ```clojure
 user=> (type! :Figure {[:points ALL [:x :y]] [required-key integer?]})
 user=> (checked :Figure {:points [{:x "1"}]})
-[:points ALL :y] must exist and be non-nil
-[:points ALL :x] should be `integer?`; it is `"1"`
+[:points 0 :y] must exist and be non-nil
+[:points 0 :x] should be `integer?`; it is `"1"`
 => nil
 ```
 
