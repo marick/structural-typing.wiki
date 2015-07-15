@@ -79,7 +79,7 @@ applies to any collections. Therefore, `checked` descends the structure as follo
 1. Via `:x`, it discovers the single-element vector `[{:y 1}]`.
 2. Via the first `ALL`, it will discover the map `{:y 1}`.
 3. The second `ALL` looks for all element of the map. In Clojure, "all elements of a map" means all key-value pairs. Thus, it discovers [:y 1].
-4. It now descends into what you meant (when defining `:Nesty`) to be a map. It does that via the equivalent of `(get [:y 1] :y)`. Which is `nil`.
+4. It now descends into what you meant (when defining `:Nesty`) to be a map (but isn't). It does that via the equivalent of `(get [:y 1] :y)`. Which is `nil`.
 
 Since the `integer?` predicate is optional, `checked` has no reason to complain.
 
