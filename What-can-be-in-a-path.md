@@ -96,7 +96,7 @@ That's not a perfect error message since it refers to index 0 of a map (the seco
 
 ### Predicates
 
-Predicates in pathcs can be used to filter potential values. Here's how to constrain even and odd numbers differently:
+Predicates in paths can be used to filter potential values. Here's how to describe even and odd numbers separately:
 
 ```clojure
 user=> (type! :Odder {[ALL even?] neg?, [ALL odd?] pos?})
