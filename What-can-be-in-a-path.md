@@ -23,26 +23,73 @@ true
 When there's a type error, the index of the offending element replaces the `ALL` in the output:
 
 ```clojure
-
-
-
- The path is forked into paths, one for each collection value. When displayed, the index of the collection value is appended.
-
-```clojure
-user=> (type! :A-has-evens {[:a ALL] even?})
-user=> (checked :A-has-evens {:a [1 2]})
-[:a ALL][0] should be `even?`; it is `1`
+user=> (checked :IntArray [999 :a 888 "s"])
+[1] should be `integer?`; it is `:a`
+[3] should be `integer?`; it is `"s"`
 => nil
 ```
 
-There may be be multiple `ALL` tokens in the path. However, that currently makes the index suffix less useful. The reason is that [Specter](https://github.com/nathanmarz/specter) delivers all leafs matching the path but no information about how it "got to" a particular leaf. So only one index is printed even when the path traverses more than one collection. Consider this:
+`ALL` can be used with sets or maps. In those cases, the indexes are still included, but they probably aren't useful in identifying the erring elements:
 
 ```clojure
-user=> (type! :DoubleNested {[:a ALL :b ALL] even?})
-user=> (checked :DoubleNested {:a [{:b [4 8]} {:b [0 2]} {:b [1 2 4]}]})
-[:a ALL :b ALL][4] should be `even?`; it is `1`
+user=> (checked :IntArray #{999 :a 888 "s"})
+[0] should be `integer?`; it is `"s"`
+[3] should be `integer?`; it is `:a`
 => nil
 ```
 
-It's up to you to figure which element is the 4th. (No fair just looking for the odd one!)
+Two or more `ALL` elements refer to nested vectors:
 
+```clojure
+user=> (type! :D2 {[ALL ALL] integer?})
+user=> (checked :D2 [  [0 :elt-0-1] [:elt-1-0] [] [0 0 :elt-3-2]])
+[0 1] should be `integer?`; it is `:elt-0-1`
+[1 0] should be `integer?`; it is `:elt-1-0`
+[3 2] should be `integer?`; it is `:elt-3-2`
+=> nil
+```
+
+When structures contain both maps and (other) collections, both `ALL` and keywords can be used in paths:
+
+```clojure
+user=> (type! :Nesty {[:x ALL ALL :y] integer?})
+user=> (checked :Nesty {:x [ [{:y 1}] [{:y :notint}]]})
+[:x 1 0 :y] should be `integer?`; it is `:notint`
+=> nil
+```
+
+Types like `:Nesty` will object to structures that don't have the required nesting:
+
+```clojure
+user=> (checked :Nesty {:x [1]})
+[:x ALL ALL :y] is not a path into `{:x [1]}`
+=> nil
+```
+
+However, there can be cases where `check` does what you said, not what you meant. Consider this:
+
+```clojure
+user=> (checked :Nesty {:x [ {:y 1} ]})
+=> {:x [{:y 1}]}
+```
+
+Although there's a level of nesting missing, the structure still checks out. Why? Remember that `ALL`
+applies to any collections. Therefore, `checked` descends the structure as follows:
+
+1. Via `:x`, it discovers the single-element vector `[{:y 1}]`.
+2. Via the first `ALL`, it will discover the map `{:y 1}`.
+3. The second `ALL` looks for all element of the map. In Clojure, "all elements of a map" means all key-value pairs. Thus, it discovers [:y 1].
+4. It now descends into what you meant (when defining `:Nesty`) to be a map. It does that via the equivalent of `(get [:y 1] :y)`. Which is `nil`.
+
+Since the `integer?` predicate is optional, `checked` has no reason to complain.
+
+What happens if you make the check required?
+
+```clojure
+(type! :Nesty {[:x ALL ALL :y] [required-key integer?]})
+user=> (checked :Nesty {:x [ {:y 1} ]})
+[:x 0 0 :y] must exist and be non-nil
+=> nil
+```
+
+That's not a perfect error message since it refers to index 0 of a map (the second 0). But it's good enough, I think.
