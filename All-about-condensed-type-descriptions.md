@@ -8,7 +8,7 @@
  [:rgb :b] [integer?]}
 ```
 
-Type descriptions are maps from *paths* to sequences of predicates. Paths are the same as the ones processed by [Specter](https://github.com/nathanmarz/specter). At the moment, however, only keywords and Specter's `ALL` print nicely in diagnostic output.
+Type descriptions are maps from *paths* to sequences of predicates. Paths are derived from those in [Specter](https://github.com/nathanmarz/specter), but only [[some of Specter's path elements are supported|what can be in a path element]].
 
 Type descriptions can be combined. When they are, the predicate sequences are concatenated. Thus the first two descriptions below combine into the third:
 
