@@ -12,7 +12,7 @@ user=> (described-by? :X {:a {:b 1}})
 
 ### ALL
 
-`ALL`, means that structure being examined has a collection as its value. If `ALL` is the last element of the path, type predicates apply to each one of the collection's elements:
+`ALL` means that structure being examined has a collection as its value. If `ALL` is the last element of the path, type predicates apply to each one of the collection's elements:
 
 ```clojure
 user=> (type! :IntArray {[ALL] integer?})
