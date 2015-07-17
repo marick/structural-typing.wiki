@@ -42,7 +42,7 @@ Suppose you want to reject passwords without numeric characters. You might want 
 user=> (def good-password? (partial re-find #"\d"))
 user=> (type! :Account {:password good-password?})
 user=> (checked :Account {:password "fool"})
-:password should be `your custom predicate`; it is `"fool"`
+:password should be `<custom-predicate>`; it is `"fool"`
 => nil
 ```
 
@@ -55,7 +55,7 @@ user=> (def good-password? (->> (partial re-find #"\d")
                                 (explain-with 
                                    (fn [oopsie] 
                                      (format "%s should contain a digit" 
-                                             (custom/friendly-path oopsie))))))
+                                             (oopsie/friendly-path oopsie))))))
 user=> (type! :Account {:password good-password?})
 user=> (checked :Account {:password "foo"})
 :password should contain a digit
@@ -64,7 +64,7 @@ user=> (checked :Account {:password "foo"})
 
 Note the use of `->>` rather than the more typical `->`. Like `show-as`, `explain-with` takes the predicate as the second argument.
 
-See the [predicates](http://marick.github.io/structural-typing/structural-typing.api.predicates.html) and [custom](http://marick.github.io/structural-typing/structural-typing.api.custom.html) namespaces for examples of–and utilities for–defining predicates. 
+See the [preds](http://marick.github.io/structural-typing/structural-typing.preds.html) and [oopsie](http://marick.github.io/structural-typing/structural-typing.surface.oopsie.html) namespaces for examples of–and utilities for–defining predicates. 
 
 ### Custom predicates
 
