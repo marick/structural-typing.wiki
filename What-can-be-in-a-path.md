@@ -66,7 +66,7 @@ user=> (checked :Nesty {:x [1]})
 => nil
 ```
 
-#### ALL matches maps
+##### ALL matches maps
 
 There can be cases where `check` does what you said, not what you meant. Consider this:
 
@@ -108,7 +108,7 @@ user=> (checked :ALL [:wrong 4 2 :wrong])
 nil
 ```
 
-To exclude checking of the first element, use `RANGE` like this:
+To exclude checking of the `:wrong` elements, use `RANGE` like this:
 
 ```clojure
 user=> (type! :R {[(RANGE 1 3)] even?})
@@ -116,18 +116,19 @@ user=> (checked :R [:wrong 4 2 :wrong])
 [:wrong 4 2 :wrong]
 ```
 
-Note that the value at the first index (`1` above) is included and the value at the second (`3`) is not. 
+Note that the value at `RANGE`'s first index (`1` above) is included and the value at the second (`3`) is not. 
 
 As you should expect, `RANGE` can be used with other path elements, including `ALL`:
 
 ```clojure
 user=> (type! :R {[ALL :x (RANGE 1 3)] even?})
-user=> (checked :R [ {:x [:wrong 4 2]} {:x [:wrong 1 2 :wrong]}])
+user=> (checked :R [ {:x [:ignored 4 2]} 
+                     {:x [:ignored 1 2 :ignored]}])
 [1 :x 1] should be `even?`; it is `1`
 nil
 ```
 
-A collection must be long enough to overlap the `RANGE`:
+Every element in the `RANGE` must exist. If the collection is too short, the type-check fails:
 
 ```clojure
 user=> (type! :SECOND-AND-THIRD {[(RANGE 1 3)] pos?})
