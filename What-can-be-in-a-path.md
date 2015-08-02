@@ -66,7 +66,9 @@ user=> (checked :Nesty {:x [1]})
 => nil
 ```
 
-However, there can be cases where `check` does what you said, not what you meant. Consider this:
+#### ALL matches maps
+
+There can be cases where `check` does what you said, not what you meant. Consider this:
 
 ```clojure
 user=> (checked :Nesty {:x [ {:y 1} ]})
@@ -93,6 +95,50 @@ user=> (checked :Nesty {:x [ {:y 1} ]})
 ```
 
 That's not a perfect error message since it refers to index 0 of a map (the second 0). But it's good enough, I think.
+
+### RANGE
+
+`RANGE` is like `ALL`, but only passes through a subrange of the collection it applies to. Consider this use of `ALL`:
+
+```clojure
+user=> (type! :ALL {[ALL] even?})
+user=> (checked :ALL [:wrong 4 2 :wrong])
+[0] should be `even?`; it is `:wrong`
+[3] should be `even?`; it is `:wrong`
+nil
+```
+
+To exclude checking of the first element, use `RANGE` like this:
+
+```clojure
+user=> (type! :R {[(RANGE 1 3)] even?})
+user=> (checked :R [:wrong 4 2 :wrong])
+[:wrong 4 2 :wrong]
+```
+
+Note that the value at the first index (`1` above) is included and the value at the second (`3`) is not. 
+
+As you should expect, `RANGE` can be used with other path elements, including `ALL`:
+
+```clojure
+user=> (type! :R {[ALL :x (RANGE 1 3)] even?})
+user=> (checked :R [ {:x [:wrong 4 2]} {:x [:wrong 1 2 :wrong]}])
+[1 :x 1] should be `even?`; it is `1`
+nil
+```
+
+A collection must be long enough to overlap the `RANGE`:
+
+```clojure
+user=> (type! :SECOND-AND-THIRD {[(RANGE 1 3)] pos?})
+user=> (checked :SECOND-AND-THIRD [:ignored 1 2]) ; this is long enough
+[:ignored 1 2]
+user=> (checked :SECOND-AND-THIRD [:ignored 1]) ; this isn't.
+[(RANGE 1 3)] is not a path into `[:ignored 1]`
+nil
+```
+
+In more complex structures, the error message is annoyingly unspecific. Sorry about that.
 
 ### Predicates
 
