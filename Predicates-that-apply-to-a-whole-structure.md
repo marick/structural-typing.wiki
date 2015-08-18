@@ -1,10 +1,34 @@
 A predicate that stands alone is assumed to apply to the whole structure:
 
 ```clojure
-(type! :String string?)
-(checked :String 1)
-more
+user=> (type! :String string?)
+user=> (checked :String 1)
+Value should be `string?`; it is `1`
+=> nil
 ```
+
+Whereas keys can be optional, meaning either missing or `nil`, I've made a pedantic decision that the following would be a Bad Thing:
+
+```clojure
+user=> (checked :String nil)
+=> nil
+```
+
+Therefore, the result is this:
+
+```clojure
+user=> (checked :String nil)
+Value must be non-nil
+=> nil
+```
+
+In this way, I apologize to Sir Anthony Hoare for projecting this slide with him in the audience:
+
+![slide](https://dn3pm25xmtlyu.cloudfront.net/photos/large/239250617.png?1297384080&Expires=1440016488&Signature=Vp5YCuMYbfXDBLuOjLHqv6sZJzAhkEaiuAV3JPNt4O9xuPplNmSRNxxNfhXr3fTnghh-Rpr3LebKNZZVL12lYg7sTeXZWacDoY~hd6ZQuKpqOEMcT5V5aS-RK7x0bmnXmu0htU6mO-soyT7Pam1Gq8cgXvHkKEEgXfhVQCPD538_&Key-Pair-Id=APKAIYVGSUJFNRFZBBTA)
+
+There is no way to override this behavior.
+
+------------
 
 In fully-expanded form, such predicates are considered to have an empty path. The above is the same as:
 
