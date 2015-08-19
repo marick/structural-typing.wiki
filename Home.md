@@ -11,4 +11,5 @@ Unfinished
 
 * [[Why are keys optional by default?]]
 * [[Checking flow-style code]]
+* [[Predicates that apply to a whole structure]]
 
