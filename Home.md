@@ -7,4 +7,8 @@
 * [[All about condensed type descriptions]]
 * [[What does it mean to require a path?]]
 
+Unfinished
+
+* [[Why are keys optional by default?]]
+* [[Checking flow-style code]]
 
