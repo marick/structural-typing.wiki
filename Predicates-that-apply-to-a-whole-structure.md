@@ -1,3 +1,5 @@
+*This is about a feature in the next version*
+
 A predicate that stands alone is assumed to apply to the whole structure:
 
 ```clojure
