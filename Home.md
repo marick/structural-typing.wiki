@@ -1,3 +1,4 @@
+[These have not been updated to 0.13 (Sep 29), which introduced breaking API changes. They'll be updated in the next few days]
 
 * [[Recommended setup]]
 * [[Using a logging library]]
