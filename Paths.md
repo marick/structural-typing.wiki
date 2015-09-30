@@ -10,7 +10,7 @@ A path identifies zero or more substructures within a *whole value*. Canonically
 1           ; the same as `[1]`
 ```
 
-In the examples, integers indexed into vectors. They can be used with any collection, though they don't make sense for sets and maps.
+In the examples, integers index into vectors. They can be used with any collection, though they don't make sense for sets and maps.
 
 When paths of these sort are displayed, they are shown in vector form, except that a keyword is displayed without the brackets.
 
