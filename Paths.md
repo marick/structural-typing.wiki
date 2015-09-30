@@ -40,9 +40,9 @@ You get the same message when the index is applied to a non-collection:
 (built-like :X 1) ;=> [1 1] is not a path into `1`
 ```
 
-***Oh darn, I just thought of a better way to handle this***
 
-The situation for keywords is less satisfactory because of the Clojure feature that a keyword can be applied *anything*:
+
+The situation for keywords is less satisfactory ***Oh darn, I just thought of a better way to handle this*** because of the Clojure feature that a keyword can be applied *anything*:
 
 ```clojure
 user=> (:a 1)
