@@ -1,14 +1,20 @@
-In keeping with the general principle of hiding libraries behind [facades](https://en.wikipedia.org/wiki/Facade_pattern), I recommend you have one `types.clj` file for your project. It will redefine `types/checked` to refer to your type repo.
+The `structural-typing.type` class contains both functions that create types and also those that check them. That's convenient for examples and playing around at the repo. In your code, I recommend you isolate type creation in one namespace, create in it checking functions that hide the type repo, and `require` that namespace in all the rest of your code. 
 
-It can look like this:
+[A file that creates types](https://github.com/marick/structural-typing/blob/master/examples/monadic_define_1.clj)    
+[A file that uses them](https://github.com/marick/structural-typing/blob/master/examples/monadic_use.clj)
+
+-----------
+
+Here's an example stripped down to the essentials.
 
 ```clojure
 (ns my.types
   (:require [structural-typing.type :as type]
             ...)
   ;; I know it's unfashionable, but in this case a separate `use` is clearer than :refer :all
-  (:use [structural-typing.type :exclude [checked]]))
-
+  (:use [structural-typing.type :exclude [built-like all-built-like
+                                          <>built-like <>all-built-like
+                                          built-like?]]))
 
 (def type-repo
   (-> empty-type-repo
@@ -18,7 +24,12 @@ It can look like this:
 
       ...))
 
-(def checked (partial type/checked type-repo))
+(def built-like (partial type/built-like type-repo))
+(def all-built-like (partial type/all-built-like type-repo))
+(def <>built-like (partial type/<>built-like type-repo))
+(def <>all-built-like (partial type/<>all-built-like type-repo))
+(def built-like? (partial type/built-like? type-repo))
+
 ```
 
 Then use it from other namespaces:
@@ -45,3 +56,5 @@ Then use it from other namespaces:
 ```
 
 Tip: if you find yourself wanting more than one type repository, perhaps that's a sign your one project contains more than one [bounded context](http://martinfowler.com/bliki/BoundedContext.html). Perhaps you should have two projects?
+
+
