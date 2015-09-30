@@ -9,9 +9,9 @@ Configuration
 Defining types
 
 * [[Paths]]
-  * [[Explicitly Branching paths]]
-  * [[Predicates in paths]]
   * [[ALL and RANGE]]
+  * [[Predicates in paths]]
+  * [[Explicitly branching paths]]
   * [[Paths from maps on the right-hand side]]
 * [[Predicate Lists]] (the right-hand side)
   * [[Plain predicates]]
