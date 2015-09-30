@@ -6,12 +6,33 @@ Configuration
 * [[Using a logging library]]
 * [[Using the Either monad]]
 
-Reference
+Defining types
 
-* [[Types are defined with predicates]]
-* [[What can be in a path]]
-* [[All about condensed type descriptions]]
-* [[What does it mean to require a path?]]
+* [[Paths]]
+  * [[Explicitly Branching paths]]
+  * [[Predicates in paths]]
+  * [[ALL, RANGE, and integers]]
+  * [[Paths from maps on the right-hand side]]
+* [[Predicate Lists]] (the right-hand side)
+  * [[Plain predicates]]
+  * [[Giving predicates custom names and explanation functions]]
+  * [[Defining new predicates]]
+* [[Shorthand for required paths]]
+* [[Checking the whole value]]
+  * [[The `implies` predicate]]
+
+[[Checking values]]
+
+[[Glossary]]
+
+-----------------
+
+Old stuff
+
+* [[Types are defined with predicates]] (old)
+* [[What can be in a path]] (old)
+* [[All about condensed type descriptions]] (old)
+* [[What does it mean to require a path?]] (old)
 
 Unfinished
 
