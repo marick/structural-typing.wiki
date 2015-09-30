@@ -5,30 +5,30 @@ Instead of reporting errors to some out-of-band stream and using a `nil` return 
 Here's a simple example, using the [[recommended setup]]:
 
 ```clojure
-(ns my.types
+(ns my-types
   (:require [structural-typing.type :as type]
-            [structural-typing.api.custom :as custom]
+            [structural-typing.assist.oopsie :as oopsie]
             [blancas.morph.monads :as m])
-  (:use [structural-typing.type :exclude [checked]]))
+  ...)
 
 (def type-repo
   (-> empty-type-repo
       ...
       (replace-success-handler m/right)
       (replace-error-handler 
-        (custom/mkfn:apply-to-explanation-collection m/left))))
+        (oopsie/mkfn:apply-to-explanation-collection m/left))))
 
 ```
 
-Now `checked` applied to a valid candidate will no longer return it. Instead, it will "wrap" that value in a `Right` type. 
+Now `built-like` applied to a valid candidate will no longer return it. Instead, it will "wrap" that value in a `Right` type. 
 
-The case of a type failure is a little more complicated. The `checked` function produces a collection of [oopsies](http://marick.github.io/structural-typing/structural-typing.oopsie.html). Each of them is about a particular predicate's reason for returning a falsey value. The code above converts the collection of oopsies into a collection of [explanations](http://marick.github.io/structural-typing/structural-typing.api.defaults.html#var-default-predicate-explainer) and then wraps them in a Left. 
+The case of a type failure is a little more complicated. The `built-like` function produces a collection of [oopsies](http://marick.github.io/structural-typing/structural-typing.assist.oopsie.html#var-oopsie). Each of them is about a particular predicate's reason for returning a falsey value. The code above converts the collection of oopsies into a collection of [explanations](http://marick.github.io/structural-typing/structural-typing.assist.oopsie.html#var-explanations) and then wraps them in a `Left`. 
 
 ```clojure
 user=> (require '[my.types :as type])
-user=> (type/checked :Point {:x 1, :y 2})
+user=> (type/built-like :Point {:x 1, :y 2})
 Right {:y 2, :x 1}
-user=> (type/checked :Point {:x "1"})
+user=> (type/built-like :Point {:x "1"})
 Left (:x should be `integer?`; it is `1` :y must exist and be non-nil)
 ```
 
@@ -39,7 +39,7 @@ That's all there is to it.
 Except... Consider the following code, which strips out the `Left` values for some end-of-computation reporting:
 
 ```clojure
-user=> (def result (map #(type/checked :Point %)
+user=> (def result (map #(type/built-like :Point %)
                     [{:x 1} {:y 2} {:x 1 :y 2} {:x 1 :y 2 :color "red"} {:x "1"}]))
 user=> (map pprint (m/lefts result))
 (":y must exist and be non-nil")
@@ -54,7 +54,7 @@ That's annoying because we've lost track of which of the original hashmaps were 
 ```clojure
 (defn add-whole-value [oopsies]
   (cons (:whole-value (first oopsies))
-        (custom/explanations oopsies)))
+        (oopsie/explanations oopsies)))
 
 (def type-repo (-> empty-type-repo
                    ...
