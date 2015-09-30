@@ -11,7 +11,7 @@ Defining types
 * [[Paths]]
   * [[Explicitly Branching paths]]
   * [[Predicates in paths]]
-  * [[ALL, RANGE, and integers]]
+  * [[ALL and RANGE]]
   * [[Paths from maps on the right-hand side]]
 * [[Predicate Lists]] (the right-hand side)
   * [[Plain predicates]]
