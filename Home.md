@@ -13,6 +13,7 @@ Defining types
   * [[Predicates in paths]]
   * [[Explicitly branching paths]]
   * [[Paths from maps on the right-hand side]]
+  * [[Error cases]]
 * [[Predicate Lists]] (the right-hand side)
   * [[Plain predicates]]
   * [[Giving predicates custom names and explanation functions]]
