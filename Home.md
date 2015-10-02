@@ -6,6 +6,8 @@ Configuration
 * [[Using a logging library]]
 * [[Using the Either monad]]
 
+[[Important: Structures are, by default, assumed to be incomplete|Optional Leafs]]
+
 Defining types
 
 * [[Paths]]
