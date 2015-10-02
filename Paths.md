@@ -22,4 +22,4 @@ When paths of these sort are displayed, they are shown in vector form, except th
 :a should be `even?`; it is `1`
 ```
 
-Next: [[Error Cases]]
+Next: [[ALL and RANGE]]
