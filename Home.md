@@ -24,7 +24,8 @@ Defining types
 * [[Checking the whole value]]
   * [[The `implies` predicate]]
 
-[[Checking values]]
+Gotchas
+* Requiring the existence of nested collections
 
 [[Glossary]]
 
