@@ -25,7 +25,7 @@ Defining types
   * [[The `implies` predicate]]
 
 Gotchas
-* Requiring the existence of nested collections
+* [[Requiring the existence of nested collections]]
 
 [[Glossary]]
 
