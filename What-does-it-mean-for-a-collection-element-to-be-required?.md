@@ -9,7 +9,7 @@ It seems reasonable for the first to allow a [[truncated collection|error cases]
 
 I'm inclined to think the latter. However, the code does allow `[   ]`. Preventing that would require more rethinking and rework than I'm willing to do right now. 
 
-The general rule is this. Suppose you have any path with an `ANY` or `RANGE` (I'll use `ANY` for clarity:
+The general rule is this. Suppose you have any path with an `ANY` or `RANGE` (I'll use `ANY` for clarity):
 
 ```clojure
 [... ANY ...]
