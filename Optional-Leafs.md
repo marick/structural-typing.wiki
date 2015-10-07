@@ -23,11 +23,12 @@ If you don't like this behavior, you can define a type that insists on exactly a
 (type! :Name
        {[:name-strings ALL] string?
         :name-strings       [sequential? not-empty?]
+        :part-count         integer?
         ...}
-       (show-as "extra keys" #(not-empty? (dissoc % :name-strings ...))))
+       (preds/exactly-keys :name-strings :part-count))             ; <<===
 ```
 
-*TODO: Add this as a predicate*
+See also [[at-most-keys FIX LINK|link]]. It allows keys to be missing, but disallows extra keys.
 
 
 
