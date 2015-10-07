@@ -10,6 +10,7 @@ Here's an example stripped down to the essentials.
 ```clojure
 (ns my.types
   (:require [structural-typing.type :as type]
+            [structural-typing.preds :as preds]
             ...)
   ;; I know it's unfashionable, but in this case a separate `use` is clearer than :refer :all
   (:use [structural-typing.type :exclude [built-like all-built-like
