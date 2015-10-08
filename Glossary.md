@@ -1,6 +1,11 @@
+**condensed type description**:
+
+**canonical type description**:
+
 **path**: 
 
-leaf value
+**leaf value**:
 
-whole value
+**whole value**:
 
+**lifted predicate**:
