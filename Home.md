@@ -6,7 +6,7 @@ Configuration
 * [[Using a logging library]]
 * [[Using the Either monad]]
 
-[[Important: Structures are, by default, assumed to be incomplete|Optional Leafs]]
+[[Important: Structures are, by default, assumed to be incomplete|Incomplete Structures]]
 
 Defining types
 
