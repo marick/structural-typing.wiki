@@ -15,7 +15,7 @@ Here are two perhaps-surprising facts:
 
 These two rules support **inexact data**:
 
-**Primus:** Suppose a pipeline processes maps containing keys `:a` and `:b`. It adds (`assoc`) a key `:ab` that's derived from the value of `:a` and `:b` and also removes (`dissoc`) `:a` and `:b`. Should it be an error that this pipeline is given a map with value `:c`? I think, by default, the answer should be "no", so that's the default for this library.
+**Primus:** Suppose a pipeline processes hashmaps containing keys `:a` and `:b`. It adds a key `:ab` that's derived from the value of `:a` and `:b` and also removes both `:a` and `:b`. Should it be an error when this pipeline is given a map with value `:c`? I think, by default, the answer should be "no", so that's the default for this library.
 
 If you don't like this behavior, you can define a type that insists on exactly and only one set of keys:
 
