@@ -104,4 +104,4 @@ You can also use [at-most-keys](http://marick.github.io/structural-typing/struct
 (type! :X {[:user :name] [(preds/at-most-keys :naming-tradition :parts)]})
 ```
 
-Whereas `exactly-keys` would cause a type failure if the structure were missing `[:user :name :naming-tradition]`, `at-most-keys` will not. Both will complain if there's a value at `[:user :name :nickname`]`.
+Whereas `exactly-keys` would cause a type failure if the structure were missing `[:user :name :naming-tradition]`, `at-most-keys` will not. Both will complain if there's a value at `[:user :name :nickname]`.
