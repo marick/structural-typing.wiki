@@ -12,9 +12,9 @@ Defining types
 
 * [[Paths]]
   * [[ALL and RANGE]]
-  * [[Predicates in paths]]
   * [[Explicitly branching paths]]
   * [[Paths from maps on the right-hand side]]
+  * [[Predicates in paths]]
   * [[Error cases]]
 * [[Predicate Lists]] (the right-hand side)
   * [[Plain predicates]]
