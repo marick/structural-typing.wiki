@@ -1,4 +1,57 @@
-## The first possibly-surprising fact
+## A first possibly-surprising fact
+
+**Keys are optional unless they are specifically required**
+
+Given this type:
+
+```clojure
+(type! :Point {:x integer? :x integer?})
+```
+
+... the input structure need contain neither `:x` nor `:y`. But if either is present, it *must* be an integer.
+
+### Rationale
+
+Processing pipelines often have the job of taking an an incomplete structure and completing it by adding new substructures. (For example, one step in a pipeline might reach out to a database to get the map corresponding to an id, then `merge` that value into the original structure.) That given, you could either:
+
+1. require all the substructures mentioned in the type definition, but add a way to mark them as optional, or
+2. make all substructures optional, but add a way to mark them as required.
+
+I chose the second, if only to make type descriptions be additive, like the processing pipelines they support.
+
+### What to do about it.
+
+1. The predicate `required-path` can be added to the right-hand side of a path/predicates pair:
+
+    ```clojure
+    (type! :Point {:x [required-path integer?]
+                   :y [required-path integer?]})
+    ```
+
+2. That can be wordy, so you explicitly name the required paths with `requires`:
+
+    ```clojure
+    (type! :Point (requires :x :y)
+                  {:x integer? :y integer?})
+    ```
+
+3. If you object to my choice between the two options, and you want every substructure you mention to be required, wrap the condensed type descriptions in `requires-mentioned-paths`:
+
+    ```clojure
+    (type :Point (requires-mentioned-paths {:x integer? :y integer?}))
+    ```
+
+One note on `requires-mentioned-paths`: you have to mention a path for it to be required. What if a `:Point` should have a `:color` key, but you have nothing else to say about it (have no checking predicates like `string?` to apply)? The easiest way to mention `:color` is `requires`:
+
+    ```clojure
+    (type :Point (requires-mentioned-paths (requires :color) 
+                                           {:x integer? :y integer?}))
+    ```
+
+It does no harm to be **very emphatic** that `:color` is required (by stating it twice).
+
+
+## The second fact
 
 **Structures may contain extra parts**. For example, a type description that defines only keys `:a` and `:b` will accept a structure that also contains `:c`.
 
@@ -45,59 +98,7 @@ Note that, unlike `requires`, `exactly-keys` only allows keys (keywords or integ
 (type! :X {:name [(preds/exactly-keys :naming-tradition :parts)]})
 ```
 
+If you want a subset of the keys you care about to be missing, but consider extra keys an error, use [at-most-keys](http://marick.github.io/structural-typing/structural-typing.preds.html#var-at-most-keys).
 
 
-
-
-
-
-
-
-
-(preds/exactly-keys :name-strings :part-count))
-
-Here's a possible 
-
-
-
-. It adds a key `:ab` that's derived from the value of `:a` and `:b` and also removes both `:a` and `:b`. Should it be an error when this pipeline is given a map with value `:c`? I think, by default, the answer should be "no", so that's the default for this library.
-
-
-
-
-Consider this type definition:
-
-```clojure
-(type! :Patient 
-       {:name  (includes :Name)
-        :next-appointment date-string?
-                          ...})
-```
-
-Here are two perhaps-surprising facts:
-
-1. Suppose that the definition of `:Name` does *not* include an `:honorific` field but the input data does. That is *not* an error: extra fields are ignored.
-
-2. The structure need not contain a `:next-appointment` key. If it *is* present, though, `date-string?` must be true of it.
-
-These two rules support **inexact data**:
-
-**Primus:** Suppose a pipeline processes hashmaps containing keys `:a` and `:b`. It adds a key `:ab` that's derived from the value of `:a` and `:b` and also removes both `:a` and `:b`. Should it be an error when this pipeline is given a map with value `:c`? I think, by default, the answer should be "no", so that's the default for this library.
-
-If you don't like this behavior, you can define a type that insists on exactly and only one set of keys:
-
-```
-(type! :Name
-       {[:name-strings ALL] string?
-        :name-strings       [sequential? not-empty?]
-        :part-count         integer?
-        ...}
-       (preds/exactly-keys :name-strings :part-count))             ; <<===
-```
-
-See also [[at-most-keys FIX LINK|link]]. It allows keys to be missing, but disallows extra keys.
-
-
-
-**Secundus**: What if the purpose of the pipeline is, among other things, to add keys 
 
