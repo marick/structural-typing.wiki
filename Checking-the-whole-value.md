@@ -1,4 +1,4 @@
-Condensed type descriptions can have many elements. If one of them is a predicate, it is taken to be a check-pred to be applied to the whole value.
+[Condensed type descriptions](https://github.com/marick/structural-typing/wiki/Glossary#condensed-type-description) can have many elements. If one of them is a predicate, it is taken to be a [check-pred](https://github.com/marick/structural-typing/wiki/Glossary#check-preds) to be applied to the [whole value](https://github.com/marick/structural-typing/wiki/Glossary#whole-value).
 
 ```clojure
 user=> (type! :X map?)
