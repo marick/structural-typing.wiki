@@ -16,7 +16,7 @@ Defining types
   * [[Paths from maps on the right-hand side]]
   * [[Predicates in paths]]
   * [[Error cases]]
-* [[Predicate Lists]] (the right-hand side)
+* [[Predicate Lists]] ([check-preds](https://github.com/marick/structural-typing/wiki/Glossary#check-preds), the right-hand side)
   * [[Plain predicates]]
   * [[Giving predicates custom names and explanation functions]]
   * [[Defining new predicates]]
