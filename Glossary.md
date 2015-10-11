@@ -1,4 +1,6 @@
-**[canonical type description](#canonical-type-description)**: A canonical type description is a map from [paths](#path) to collections of [check-preds](#check-preds). Here is a typical example:
+#### canonical type description
+
+A canonical type description is a map from [paths](#path) to collections of [check-preds](#check-preds). Here is a typical example:
 
 ```clojure
 {[:a]     [required-path even?]
