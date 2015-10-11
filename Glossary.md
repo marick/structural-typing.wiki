@@ -1,6 +1,19 @@
-**[condensed type description](#condensed-type-description)**:
+**[canonical type description](#)**: A canonical type description is a map from *paths* to collections of *check-preds*. Here is a typical example:
 
-**[canonical type description](#)**:
+```clojure
+{[:a]     [required-path even?]
+ [:b ALL] [integer?]}
+```
+
+**[condensed type description](#condensed-type-description)**: A condensed type description is a more concise way of writing a *canonical type description*. Here's an example:
+
+```clojure
+   (requires :a [:b :c] :x :y)
+   {:a even?)
+   {(each-of :x :y) integer?}
+```
+
+Note that there are many pieces, more than one of which can refer to the same key; utility functions (`requires`, `each-of`) that avoid repetition; and singleton lists can be abbreviated to their single element (`:a` instead of `[:a]`, `even?` instead of `[even?]`)
 
 **[check-preds](#)**: 
 
