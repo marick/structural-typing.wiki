@@ -1,15 +1,36 @@
-Note that you can declare "compound elementary types" like this:
+Condensed type descriptions can have many elements. If one of them is a predicate, it is taken to be a check-pred to be applied to the whole value.
+
+```clojure
+user=> (type! :X map?)
+user=> (built-like :X {})
+=> {}
+user=> (built-like :X [])
+Value should be `map?`; it is `[]`
+=> nil
+```
+
+Note that such value-wide predicates do not prevent the use of check-preds associated with more specific maps. Consider:
+
+```clojure
+user=> (type! :X map? {:x even?})
+user=> (built-like :X 3)
+:x is not a path into `3`    ; Still checked, even though whole value is wrong.
+Value should be `map?`; it is `3`
+=> nil
+```
+
+One way to use whole-value checks is to define simple multi-predicate types:
 
 ```clojure
 user=> (type! :PosOdd odd? pos?)
-user=> (built-like :PosOdd 4)
-3
+user=> (built-like :PosOdd 3)
+=> 3
 user=> (built-like :PosOdd 4)
 Value should be `odd?`; it is `4`
-nil
+=> nil
 ```
 
-And use them later, like:
+... that will later apply to fields in complex structures:
 
 ```clojure
 user=> (type! :X {:a (includes :PosOdd)})
