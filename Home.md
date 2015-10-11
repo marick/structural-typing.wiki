@@ -18,7 +18,7 @@ Defining types
   * [[Error cases]]
 * [[Predicate (check-pred) lists]] (the right-hand side)
   * [[Helpful error messages from anonymous predicates]]
-  * [[Defining new predicates]]
+  * [[Defining your own helpful predicates]]
 * [[Shorthand for required paths]]
 * [[Checking the whole value]]
   * [[The `implies` predicate]]
