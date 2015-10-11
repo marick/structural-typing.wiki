@@ -5,6 +5,14 @@
  [:b ALL] [integer?]}
 ```
 
+**[check-preds](#check-preds)**: A term used to distinguish predicates used on the right-hand sides of a [canonical type description](#canonical-type-description) from other predicates (such as those that [can be used in paths](https://github.com/marick/structural-typing/wiki/Predicates-in-paths)). In the following, `string?`, `required-path`, `pos?`, `even?`, and the anonymous function are all check-preds:
+
+    {:a [required-path string?]
+     :b [pos? even?]
+     :c [(show-as "small" #(< (count %) 5))]}
+
+A [condensed type description](#condensed-type-description) like `(requires :a :b)` in effect adds `required-path` check-preds for each of its arguments.
+
 **[condensed type description](#condensed-type-description)**: A condensed type description is a more concise way of writing a [canonical type description](#canonical-type-description). Here's an example:
 
 ```clojure
@@ -14,8 +22,6 @@
 ```
 
 Note that there are many pieces, more than one of which can refer to the same key; utility functions (`requires`, `each-of`) that avoid repetition; and singleton lists can be abbreviated to their single element (`:a` instead of `[:a]`, `even?` instead of `[even?]`)
-
-**[check-preds](#check-preds)**: A term used to distinguish predicates used on the right-hand sides of a [canonical type description](#canonical-type-description) from other predicates (such as those that [can be used in paths](https://github.com/marick/structural-typing/wiki/Predicates-in-paths)).
 
 **[leaf value](#leaf-value)**:
 
