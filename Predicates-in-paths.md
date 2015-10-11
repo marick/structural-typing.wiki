@@ -1,26 +1,51 @@
 A predicate may appear in a path expression:
 
 ```clojure
-(type! :X [:a pos?] [even?])
+(type! :X {[:a pos?] even?})
 ```
 
-This expression ensures that a negative value of `:a` will not be tested to see if it's `even?`. 
-
-More generally, predicates are used to filter out values that do not match the path expression. For example, consider this:
+To match `:X`, positive values of `:a` must be even:
 
 ```clojure
-(type! :X [:a ALL pos?] [even?])
+user=> (built-like :X {:a 1})
+[:a pos?] should be `even?`; it is `1`
+=> nil
 ```
 
-[show example]
-[contrast to implies]?
-[unlike predicates, doesn't automatically deal with nils and exceptions.]
-
-Not super useful because....
-
-Note: you don't need to protect predicates from bogus values:
+However, non-positive values needn't be:
 
 ```clojure
-(type! :X [:a integer?] [pos?])
+user=> (built-like :X {:a -1})
+=> {:a -1}
 ```
 
+Note that predicates within paths differ from right-hand side predicates in that they are neither protected from `nil` values nor are exceptions turned into `false`:
+
+```clojure
+user=> (built-like :X {:a "string"})
+[:a pos?] is not a path into `{:a "string"}`
+nil
+```
+
+If you want to allow any value for `:a`, you can use the [implies](http://marick.github.io/structural-typing/structural-typing.preds.html#var-implies) predicate:
+
+```clojure
+user=> (type! :X {:a (preds/implies pos? even?)})
+user=> (built-like :X {:a 1})
+=> {:a 2}
+user=> (built-like :X {:a 1})
+:a should be `even?`; it is `1`
+=> nil
+user=> (built-like :X {:a "string"})
+=> {:a "string"}
+```
+
+It's typical to use predicates in paths to filter out values selected by `ALL`. The following, for example, checks only maps in a collection:
+
+```clojure
+user=> (type! :X {[ALL map? :a] even?})
+user=> (built-like :X [1 {:a 2} "quux" {:a 1} {:a 3} 3])
+[3 map? :a] should be `even?`; it is `1`
+[4 map? :a] should be `even?`; it is `3`
+=> nil
+```
