@@ -1,0 +1,1 @@
+For the moment, you'll just have to look into the definitions of [existing predicates](http://marick.github.io/structural-typing/structural-typing.preds.html).
