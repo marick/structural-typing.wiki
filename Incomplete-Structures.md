@@ -19,7 +19,7 @@ Processing pipelines often have the job of taking an an incomplete structure and
 
 I chose the second, if only to make type descriptions be additive, like the processing pipelines they support.
 
-### What to do about it.
+### What to do about it
 
 1. The predicate `required-path` can be added to the right-hand side of a path/predicates pair:
 
