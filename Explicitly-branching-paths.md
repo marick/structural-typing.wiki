@@ -26,8 +26,9 @@ It can also be used in the interior of a path, though I tend use its synonym `th
 Another function, [paths-of](http://marick.github.io/structural-typing/structural-typing.type.html#var-paths-of) is convenient when you want to take a type with optional substructures and require all of them. Here, for example, is how to convert an `:InputFigure` into a `:CompletedFigure`:
 
 ```clojure
-(type! :InputFigure {[:lines ALL (each-of :start :end)]       (includes :Point)
-                     (each-of :line-color :background-color)  rgb-string?})
+(type! :InputFigure 
+       {[:lines ALL (each-of :start :end)]       (includes :Point)
+        (each-of :line-color :background-color)  rgb-string?})
 
 (type! :CompletedFigure (includes :InputFigure)
                         (requires (paths-of :InputFigure)))
