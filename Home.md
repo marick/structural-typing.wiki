@@ -37,9 +37,5 @@ Old stuff
 * [[All about condensed type descriptions]] (old)
 * [[What does it mean to require a path?]] (old)
 
-Unfinished
-
-* [[Why are keys optional by default?]]
-* [[Checking flow-style code]]
 * [[Predicates that apply to a whole structure]]
 
