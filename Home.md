@@ -16,7 +16,7 @@ Defining types
   * [[Paths from maps on the right-hand side]]
   * [[Predicates in paths]]
   * [[Error cases]]
-* [[Predicate (Check Pred) Lists]] (the right-hand side)
+* [[Predicate (check-pred) lists]] (the right-hand side)
   * [[Giving predicates custom names and explanation functions]]
   * [[Defining new predicates]]
 * [[Shorthand for required paths]]
