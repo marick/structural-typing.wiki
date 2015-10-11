@@ -17,7 +17,7 @@ Defining types
   * [[Predicates in paths]]
   * [[Error cases]]
 * [[Predicate (check-pred) lists]] (the right-hand side)
-  * [[Giving predicates custom names and explanation functions]]
+  * [[Useful error messages from anonymous predicates]]
   * [[Defining new predicates]]
 * [[Shorthand for required paths]]
 * [[Checking the whole value]]
