@@ -1,4 +1,4 @@
-In a [canonical type description](https://github.com/marick/structural-typing/wiki/Glossary#canonical-type-description), maps are single-level with paths on the left and check-preds on the right:
+In a [canonical type description](https://github.com/marick/structural-typing/wiki/Glossary#canonical-type-description), maps are single-level with paths on the left and [check-preds](https://github.com/marick/structural-typing/wiki/Glossary#check-preds) on the right:
 
 ```clojure
 {[:location :x]  [integer?]
