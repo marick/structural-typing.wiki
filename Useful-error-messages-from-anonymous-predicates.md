@@ -1,5 +1,3 @@
-### Custom names
-
 If a [check-pred](https://github.com/marick/structural-typing/wiki/Glossary#check-preds) has a name (is the value of a Var), that name is used in error messages:
 
 ```clojure
