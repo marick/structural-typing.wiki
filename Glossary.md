@@ -11,7 +11,7 @@
      :b [pos? even?]
      :c [(show-as "small" #(< (count %) 5))]}
 
-A [condensed type description](#condensed-type-description) like `(requires :a :b)` in effect adds `required-path` check-preds for each of its arguments.
+A condensed type description like `(requires :a :b)` in effect adds `required-path` check-preds for each of its arguments.
 
 **[condensed type description](#condensed-type-description)**: A condensed type description is a more concise way of writing a [canonical type description](#canonical-type-description). Here's an example:
 
