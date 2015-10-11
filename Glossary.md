@@ -31,11 +31,15 @@ Note that there are many pieces, more than one of which can refer to the same ke
 
 #### leaf value
 
+Type descriptions contain paths that descend through a structure. The value at the end of the descent is a leaf value. These are the values that are passed to the check-preds.
+
 #### lifted predicate
 
 #### oopsie
 
 #### path
+
+A path is a declarative program for descending into a structure to produce zero or more leaf values. For example, `[:a ALL :b]` takes a map, selects the `:a` value, expects to find a collection of some sort, selects all the elements, and - from each of them - selects the `:b` value.
 
 #### pipeline
 
@@ -47,3 +51,4 @@ A type repo holds a map from the name of a type (keywords or strings) to a funct
 
 #### whole value
 
+The whole value is the value passed to `built-like`. Most often, the type description will apply check-preds to individual substructures (leaf values) of the whole value.
