@@ -1,11 +1,11 @@
-**[canonical type description](#canonical-type-description)**: A canonical type description is a map from *paths* to collections of *check-preds*. Here is a typical example:
+**[canonical type description](#canonical-type-description)**: A canonical type description is a map from [paths](#path) to collections of [check-preds](#check-preds). Here is a typical example:
 
 ```clojure
 {[:a]     [required-path even?]
  [:b ALL] [integer?]}
 ```
 
-**[condensed type description](#condensed-type-description)**: A condensed type description is a more concise way of writing a *canonical type description*. Here's an example:
+**[condensed type description](#condensed-type-description)**: A condensed type description is a more concise way of writing a [canonical type description](#canonical-type-description). Here's an example:
 
 ```clojure
    (requires :a [:b :c] :x :y)
@@ -15,7 +15,7 @@
 
 Note that there are many pieces, more than one of which can refer to the same key; utility functions (`requires`, `each-of`) that avoid repetition; and singleton lists can be abbreviated to their single element (`:a` instead of `[:a]`, `even?` instead of `[even?]`)
 
-**[check-preds](#check-preds)**: 
+**[check-preds](#check-preds)**: A term used to distinguish predicates used on the right-hand sides of a [canonical type description] from other predicates (such as those that [can be used in paths](https://github.com/marick/structural-typing/wiki/Predicates-in-paths)).
 
 **[leaf value](#leaf-value)**:
 
