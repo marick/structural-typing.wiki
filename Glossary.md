@@ -15,7 +15,7 @@
 
 Note that there are many pieces, more than one of which can refer to the same key; utility functions (`requires`, `each-of`) that avoid repetition; and singleton lists can be abbreviated to their single element (`:a` instead of `[:a]`, `even?` instead of `[even?]`)
 
-**[check-preds](#check-preds)**: A term used to distinguish predicates used on the right-hand sides of a [canonical type description] from other predicates (such as those that [can be used in paths](https://github.com/marick/structural-typing/wiki/Predicates-in-paths)).
+**[check-preds](#check-preds)**: A term used to distinguish predicates used on the right-hand sides of a [canonical type description](#canonical-type-description) from other predicates (such as those that [can be used in paths](https://github.com/marick/structural-typing/wiki/Predicates-in-paths)).
 
 **[leaf value](#leaf-value)**:
 
