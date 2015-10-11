@@ -9,6 +9,8 @@ Value should be `map?`; it is `[]`
 => nil
 ```
 
+##### Interations (non-interactions)
+
 Note that such value-wide predicates do not prevent the use of check-preds associated with more specific maps. Consider:
 
 ```clojure
@@ -18,6 +20,8 @@ user=> (built-like :X 3)
 Value should be `map?`; it is `3`
 => nil
 ```
+
+##### As elementary type definitions
 
 One way to use whole-value checks is to define simple multi-predicate types:
 
@@ -37,4 +41,13 @@ user=> (type! :X {:a (includes :PosOdd)})
 user=> (built-like :X {:a 4})
 :a should be `odd?`; it is `4`
 nil
+```
+
+##### Canonicalization
+
+These two type descriptions are equivalent:
+
+```clojure
+(type! :Odd odd?)
+(type! {[] [odd?]})
 ```
