@@ -5,7 +5,7 @@ In a [canonical type description](https://github.com/marick/structural-typing/wi
  [:location :y]  [integer?]
 ``` 
 
-In their condensed form, though, you're allowed to put maps where predicates are normally found:
+In [condensed type descriptions](https://github.com/marick/structural-typing/wiki/Glossary#condensed-type-description), though, you're allowed to put maps where predicates are normally found:
 
 ```clojure
 (type! :X {:location {:x integer?
