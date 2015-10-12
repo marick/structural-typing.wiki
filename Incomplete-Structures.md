@@ -53,17 +53,19 @@ It does no harm to be **very emphatic** that `:color` is required (by stating it
 
 ## The second fact
 
-**Structures may contain extra parts**. For example, a type description that defines only keys `:a` and `:b` will accept a structure that also contains `:c`.
+**Structures may contain extra parts**. 
+
+For example, a type description that defines only keys `:a` and `:b` will accept a structure that also contains `:c`.
 
 ### Rationale
 
 Consider this example:
 
 ```clojure
-(type! :X (requires :a :b)
-          {:a integer?, :b integer?})
+(type! :AB (requires :a :b)
+           {:a integer?, :b integer?})
 
-(-> (built-like :X {:a 10, :b 2})
+(-> (built-like :AB {:a 10, :b 2})
     step1
     step2)
 ```
@@ -80,28 +82,28 @@ Now, what should happen if there's an extra key, like `:c`? If the pipeline was 
 {:ab 22, :c "vanishing point"}
 ```
 
-That's perfectly appropriate in the vast number of cases: such a pipeline is usually "about" a substructure and has nothing to say about what, if anything, is in the rest of the original structure. Therefore ignoring extra substructures is the default.
+That's perfectly appropriate in the vast number of cases: such a pipeline is usually "about" a substructure and has nothing to say about what, if anything, is in the rest of the original structure. Therefore ignoring extra substructures is this library's default.
 
 ### What to do about it (if you want something different)
 
-If the default is inappropriate in your case, or if you just generally object to it, use [exactly-keys](http://marick.github.io/structural-typing/structural-typing.preds.html#var-exactly-keys). In the above example, we can say that `:a` and `:b` are required and nothing else is allowed, like this:
+If the default is inappropriate in your case, or if you just generally object to it, use the [exactly-keys](http://marick.github.io/structural-typing/structural-typing.preds.html#var-exactly-keys) check-pred. The `:AB` type could be augmented by applying `exactly-keys` to the [[whole value|Checking the Whole Value]]:
 
 ```clojure
 (require '[structural-typing.preds :as preds])
-(type! :X (preds/exactly-keys :a :b)
-          {:a integer?, :b integer?})
+(type! :AB (preds/exactly-keys :a :b)
+           {:a integer?, :b integer?})
 ```
 
-Note that, unlike `requires`, `exactly-keys` only allows keys (keywords or integers), not paths. If you want to restrict a subpath, you use `exactly-keys` on the right-hand side of a path/predicates pair:
+Note that, unlike `requires`, `exactly-keys` only allows keys (keywords or integers), not paths. If you want to restrict a deeply-nested substructure, you apply `exactly-keys` to the path to it:
 
 ```clojure
 (type! :X {[:user :name] [(preds/exactly-keys :naming-tradition :parts)]})
 ```
 
-You can also use [at-most-keys](http://marick.github.io/structural-typing/structural-typing.preds.html#var-at-most-keys):
+`exactly-keys` has a variant named [at-most-keys](http://marick.github.io/structural-typing/structural-typing.preds.html#var-at-most-keys) that is used the same way:
 
 ```clojure
 (type! :X {[:user :name] [(preds/at-most-keys :naming-tradition :parts)]})
 ```
 
-Whereas `exactly-keys` would cause a type failure if the structure were missing `[:user :name :naming-tradition]`, `at-most-keys` will not. Both will complain if there's a value at `[:user :name :nickname]`.
+But whereas `exactly-keys` will cause a type failure if the structure were missing `[:user :name :naming-tradition]`, `at-most-keys` will not. Both will complain if there's an extraneous value at `[:user :name :nickname]`.
