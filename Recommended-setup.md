@@ -1,9 +1,7 @@
-The `structural-typing.type` class contains both functions that create types and also those that check them. That's convenient for examples and playing around at the repo. In your code, I recommend you isolate type creation in one namespace, create in it checking functions that hide the type repo, and `require` that namespace in all the rest of your code. 
+The `structural-typing.type` namespace contains both functions that create types and also those that check them. That's convenient for examples and playing around at the repl. In your code, I recommend you isolate type creation in one namespace, create in it checking functions that hide the type repo, and `require` that namespace in all the rest of your code. 
 
-[A file that creates types](https://github.com/marick/structural-typing/blob/master/examples/monadic_define_1.clj)    
-[A file that uses them](https://github.com/marick/structural-typing/blob/master/examples/monadic_use.clj)
-
------------
+[An example file that creates types](https://github.com/marick/structural-typing/blob/master/examples/monadic_define_1.clj)    
+[An example file that uses them](https://github.com/marick/structural-typing/blob/master/examples/monadic_use.clj)
 
 Here's an example stripped down to the essentials.
 
