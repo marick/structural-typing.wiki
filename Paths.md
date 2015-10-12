@@ -1,4 +1,4 @@
-A path identifies zero or more substructures within a *whole value*. Canonically, a path is a vector. If it contains a single element, the surrounding vector can be omitted. Here are simple paths:
+A path identifies zero or more substructures within a [whole value](https://github.com/marick/structural-typing/wiki/Glossary#whole-value). A path is a vector. If it contains a single element, the surrounding vector can be omitted. Here are simple paths:
 
 ```clojure
 [:a :b :c]  ; identifies `3` in `{:a {:b {:c 3}}}`
@@ -10,7 +10,7 @@ A path identifies zero or more substructures within a *whole value*. Canonically
 1           ; the same as `[1]`
 ```
 
-In the examples, integers index into vectors. They can be used with any collection, though they don't make sense for sets and maps.
+In the examples, integers index into vectors. Integers can be used with any collection, though they don't make sense for sets and maps.
 
 ### Display
 
