@@ -17,13 +17,13 @@ You can instead use [each-of](http://marick.github.io/structural-typing/structur
 (type! :Figure {[:points ALL (each-of :x :y)] integer?})
 ```
 
-It can also be used in the interior of a path, though I tend use its synonym `through-each` for that. The following claims that a `:Figure` has both `:fill` and `:line` fields. Each of them has a `:color`, which must be an `rgb-color?`
+It can also be used in the interior of a path, though I tend use its synonym `through-each` for that. The following claims that a `:figure` substructure has both `:fill` and `:line` fields. Each of them has a `:color`, which must be an `rgb-string?`
 
 ```clojure
-(type! :Figure {[(through-each :fill :line) :color] rgb-string?})
+(type! :X {[:figure (through-each :fill :line) :color] rgb-string?})
 ```
 
-Another function, [paths-of](http://marick.github.io/structural-typing/structural-typing.type.html#var-paths-of) is convenient when you want to take a type with optional substructures and require all of them. Here, for example, is how to convert an `:InputFigure` into a `:CompletedFigure`:
+Another function, [paths-of](http://marick.github.io/structural-typing/structural-typing.type.html#var-paths-of), is convenient when you want to take a type with optional substructures and require all of them. Here, for example, is how to convert an `:InputFigure` into a `:CompletedFigure`:
 
 ```clojure
 (type! :InputFigure 
@@ -41,3 +41,5 @@ Another function, [paths-of](http://marick.github.io/structural-typing/structura
 ```
 
 It's not clear that leaves any role for `paths-of`.
+
+Next: [[Paths implied by maps on the right hand side|Paths from maps on the right hand side]]
