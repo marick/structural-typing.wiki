@@ -8,7 +8,7 @@ Given this type:
 (type! :Point {:x integer? :x integer?})
 ```
 
-... the input structure need contain neither `:x` nor `:y`. It would accept an empty map. But if either is present, it *must* be an integer.
+... the input structure need contain neither `:x` nor `:y`. `built-like` would accept an empty map. But if either key is present, its value *must* be an integer.
 
 ### Rationale
 
@@ -19,34 +19,34 @@ Processing pipelines often have the job of taking an an incomplete structure and
 
 I chose the second, if only to make type descriptions be additive, like the processing pipelines they support.
 
-### What to do about it
+### What to do about it (if you want something different)
 
-1. The predicate `required-path` can be added to the right-hand side of a path/predicates pair:
+1. `required-path` can be added as a [check-pred](https://github.com/marick/structural-typing/wiki/Glossary#check-preds):
 
     ```clojure
     (type! :Point {:x [required-path integer?]
                    :y [required-path integer?]})
     ```
 
-2. That can be wordy, so you can explicitly name the required paths with `requires`:
+2. The above can be wordy, so you can separately name the required paths with `requires`:
 
     ```clojure
     (type! :Point (requires :x :y)
                   {:x integer? :y integer?})
     ```
 
-3. If you disagree with my choice between the two options, and you want every substructure you mention to be required, wrap the condensed type descriptions in `requires-mentioned-paths`:
+3. If you disagree with my choice between the two options, and you want every substructure you mention to be required, wrap the [condensed type descriptions](https://github.com/marick/structural-typing/wiki/Glossary#condensed-type-description) with `requires-mentioned-paths`:
 
     ```clojure
     (type :Point (requires-mentioned-paths {:x integer? :y integer?}))
     ```
 
-One note on `requires-mentioned-paths`: you have to mention a path for it to be required. What if a `:Point` should have a `:color` key, but you have nothing else to say about it (have no checking predicates like `string?` to apply)? The easiest way to mention `:color` is `requires`:
+One note on `requires-mentioned-paths`: you have to mention a path for it to be required. What if a `:Point` should have a `:color` key, but you have nothing else to say about it (have no check-preds like `string?` to apply)? The easiest way to mention `:color` is `requires`:
 
-    ```clojure
-    (type :Point (requires-mentioned-paths (requires :color) 
-                                           {:x integer? :y integer?}))
-    ```
+```clojure
+(type :Point (requires-mentioned-paths (requires :color) 
+                                       {:x integer? :y integer?}))
+```
 
 It does no harm to be **very emphatic** that `:color` is required (by stating it twice).
 
@@ -82,7 +82,7 @@ Now, what should happen if there's an extra key, like `:c`? If the pipeline was 
 
 That's perfectly appropriate in the vast number of cases: such a pipeline is usually "about" a substructure and has nothing to say about what, if anything, is in the rest of the original structure. Therefore ignoring extra substructures is the default.
 
-### What to do about it
+### What to do about it (if you want something different)
 
 If the default is inappropriate in your case, or if you just generally object to it, use [exactly-keys](http://marick.github.io/structural-typing/structural-typing.preds.html#var-exactly-keys). In the above example, we can say that `:a` and `:b` are required and nothing else is allowed, like this:
 
