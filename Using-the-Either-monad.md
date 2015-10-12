@@ -34,13 +34,11 @@ Left (:x should be `integer?`; it is `1` :y must exist and be non-nil)
 
 That's all there is to it.
 
------------
-
 Except... Consider the following code, which strips out the `Left` values for some end-of-computation reporting:
 
 ```clojure
 user=> (def result (map #(type/built-like :Point %)
-                    [{:x 1} {:y 2} {:x 1 :y 2} {:x 1 :y 2 :color "red"} {:x "1"}]))
+                        [{:x 1} {:y 2} {:x 1 :y 2} {:x 1 :y 2 :color "red"} {:x "1"}]))
 user=> (map pprint (m/lefts result))
 (":y must exist and be non-nil")
 (":x must exist and be non-nil")
