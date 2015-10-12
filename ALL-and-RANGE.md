@@ -1,4 +1,4 @@
-In a path, `ALL` identifies all elements of a collection. A path containing `ALL` can therefore lead to many individual *leaf values*. `built-like` will check each of them separately.
+In a path, `ALL` identifies all elements of a collection. A path containing `ALL` can therefore lead to many individual [leaf values](https://github.com/marick/structural-typing/wiki/Glossary#leaf-value). `built-like` will check each of them separately.
 
 The following paths will all produce leaf values `0`, `1`, and `2` when applied to the given whole values. 
 
@@ -14,3 +14,5 @@ Note in the last case that there's no assumption about the arity of the vectors.
 ```clojure
 [ALL ALL]         ; applied to [ [0] [] [] [1 2] ]
 ```
+
+Next: [[Explicitly branching paths]]
