@@ -1,10 +1,9 @@
-Configuration
-
+Configuration       
 * [[Recommended setup]]
 * [[Using a logging library]]
 * [[Using the Either monad]]
 
-[[Important: Structures are, by default, assumed to be incomplete|Incomplete Structures]]
+[[Important: Structures are, by default, assumed to be incomplete|Incomplete Structures]]      
 [[There are no relationships between type names]]
 
 Defining types
