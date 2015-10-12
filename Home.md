@@ -5,6 +5,7 @@ Configuration
 * [[Using the Either monad]]
 
 [[Important: Structures are, by default, assumed to be incomplete|Incomplete Structures]]
+[[There are no relationships between type names]]
 
 Defining types
 
