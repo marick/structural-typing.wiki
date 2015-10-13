@@ -1,11 +1,13 @@
 #### canonical type description
 
-A canonical type description is a map from [paths](#path) to collections of [check-preds](#check-preds). Here is a typical example:
+A canonical type description is a map from [paths](#path) to vectors of [check-preds](#check-preds). Here is a typical example:
 
 ```clojure
 {[:a]     [required-path even?]
  [:b ALL] [integer?]}
 ```
+
+You can see a type's canonical description with [`description`](http://marick.github.io/structural-typing/structural-typing.type.html#var-description).
 
 #### check-preds
 
@@ -27,7 +29,9 @@ A condensed type description is a more concise way of writing a [canonical type 
    {(each-of :x :y) integer?}
 ```
 
-Note that there are many pieces, more than one of which can refer to the same key; utility functions (`requires`, `each-of`) that avoid repetition; and singleton lists can be abbreviated to their single element (`:a` instead of `[:a]`, `even?` instead of `[even?]`)
+Note that there are many pieces, more than one of which can refer to the same key; utility functions (`requires`, `each-of`) that avoid repetition; and singleton lists can be abbreviated to their single element (`:a` instead of `[:a]`, `even?` instead of `[even?]`).
+
+When a type is placed in a [type repo](#type-repo), the original description is also stored. It can be retrieved with [`origin`](http://marick.github.io/structural-typing/structural-typing.type.html#var-origin).
 
 #### leaf value
 
@@ -47,7 +51,11 @@ A series of functions that transforms one *whole value* into another. A pipeline
 
 #### type-repo
 
-A type repo holds a map from the name of a type (keywords or strings) to a function that checks it. It also holds configuration info like how type errors should be handled. There is a predefined global type repo that is manipulated with [type!](http://marick.github.io/structural-typing/structural-typing.global-type.html#var-type.21). For production use, you'll probably thread the [empty-type-repo](http://marick.github.io/structural-typing/structural-typing.type.html#var-empty-type-repo) through a series of calls to [named](http://marick.github.io/structural-typing/structural-typing.type.html#var-named).  
+A type repo holds a map from the name of a type (keywords or strings) to a function that checks it. That function is "compiled" from the [canonical type description](#canonical-type-description). You can see a type's canonical description with [`description`](http://marick.github.io/structural-typing/structural-typing.type.html#var-description). 
+
+A type-repo also holds configuration info like how type errors should be handled. 
+
+There is a predefined global type repo that is manipulated with [type!](http://marick.github.io/structural-typing/structural-typing.global-type.html#var-type.21). For production use, you'll probably thread the [empty-type-repo](http://marick.github.io/structural-typing/structural-typing.type.html#var-empty-type-repo) through a series of calls to [named](http://marick.github.io/structural-typing/structural-typing.type.html#var-named).  
 
 #### whole value
 
