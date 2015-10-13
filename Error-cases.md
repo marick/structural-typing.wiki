@@ -59,3 +59,5 @@ In the current implementation, we follow Clojure in making no distinction betwee
 ```
 
 I could be persuaded to distinguish "missing" and "present-but-nil". 
+
+Next [[Check-pred lists|Predicate-(check-pred)-lists]]
