@@ -1,6 +1,6 @@
 Consider a path like `[:a 1 :c]`. There are four possible cases when it is applied to a structure:
 
-1. The structure **matches** the path. In this case, each of the resulting *leaf values* is checked with the right-hand side predicates.
+1. The structure **matches** the path. In this case, each of the resulting [leaf values](https://github.com/marick/structural-typing/wiki/Glossary#leaf-value) is checked with the right-hand side predicates.
      
     Here is a matching path for `[:a 1 :c]`: `{:a [{} {:c 3}]}`.
 
@@ -13,7 +13,7 @@ Consider a path like `[:a 1 :c]`. There are four possible cases when it is appli
     {:b 1}         ; Also truncated at `:a`.
     ```
     
-    Truncated structures are not automatically in error. [[Link to optional-as-default.]] You can call for an error by making the path **required**. Here are two ways to do that:
+    Truncated structures [[are not automatically in error|Incomplete structures]. You can call for an error by making the path **required**. Here are two ways to do that:
     
     ```clojure
     (type! :X (requires [:a 1 :c]))
@@ -27,8 +27,6 @@ Consider a path like `[:a 1 :c]`. There are four possible cases when it is appli
                [:a 1]    required-path})
     ```
 
-    *Note: In 0.13.0, truncated arrays will cause a type error. This will be fixed.*
-
 3. A structure can also make a match **impossible**, meaning that no way of adding to its "periphery"  can produce a structure that matches the path. Here are some impossible cases for the path `{:a 1 :c}`:
 
     ```clojure
@@ -37,7 +35,7 @@ Consider a path like `[:a 1 :c]`. There are four possible cases when it is appli
     {:a [{} 1]}
     ```
 
-    Impossible structures always cause a type error. *Note: as of 0.13, this is not true in all cases.*
+    I wish that impossible structures always caused a type error, but there are edge cases that don't. Fixing them will be hard.
 
 4. No matter what the path, a `nil` whole value is rejected:
 
