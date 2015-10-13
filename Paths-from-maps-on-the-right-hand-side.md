@@ -23,3 +23,5 @@ Maps and predicates can be mixed:
 ```clojure
 (type! :X {:location [required-path (includes :Point)]})
 ```
+
+Next: [[Predicates in paths]]
