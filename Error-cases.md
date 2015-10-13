@@ -1,6 +1,6 @@
 Consider a path like `[:a 1 :c]`. There are four possible cases when it is applied to a structure:
 
-1. The structure **matches** the path. In this case, each of the resulting [leaf values](https://github.com/marick/structural-typing/wiki/Glossary#leaf-value) is checked with the right-hand side predicates.
+1. The structure **matches** the path. In this case, each of the resulting [leaf values](https://github.com/marick/structural-typing/wiki/Glossary#leaf-value) is checked by the associated [check-preds](https://github.com/marick/structural-typing/wiki/Glossary#check-preds).
      
     Here is a matching path for `[:a 1 :c]`: `{:a [{} {:c 3}]}`.
 
@@ -13,7 +13,7 @@ Consider a path like `[:a 1 :c]`. There are four possible cases when it is appli
     {:b 1}         ; Also truncated at `:a`.
     ```
     
-    Truncated structures [[are not automatically in error|Incomplete structures]. You can call for an error by making the path **required**. Here are two ways to do that:
+    Truncated structures [[are not automatically in error|Incomplete structures]]. You can call for an error by making the path **required**. Here are two ways to do that:
     
     ```clojure
     (type! :X (requires [:a 1 :c]))
