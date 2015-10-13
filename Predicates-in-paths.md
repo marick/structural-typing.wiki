@@ -49,3 +49,5 @@ user=> (built-like :X [1 {:a 2} "quux" {:a 1} {:a 3} 3])
 [4 map? :a] should be `even?`; it is `3`
 => nil
 ```
+
+Next: [[Error cases]]
