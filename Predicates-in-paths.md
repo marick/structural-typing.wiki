@@ -40,7 +40,7 @@ user=> (built-like :X {:a "string"})
 => {:a "string"}
 ```
 
-It's typical to use predicates in paths to filter out values selected by `ALL`. The following, for example, checks only maps in a collection:
+It's typical to use predicates in paths to filter out values selected by `ALL`. The following, for example, checks only the maps in a collection for an even `:a` value:
 
 ```clojure
 user=> (type! :X {[ALL map? :a] even?})
