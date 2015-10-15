@@ -9,9 +9,9 @@ Value should be `map?`; it is `[]`
 => nil
 ```
 
-##### Interations (non-interactions)
+##### Whole-structure and substructure checks can be combined
 
-Note that such value-wide predicates do not prevent the use of check-preds associated with more specific maps. Consider:
+Note that such value-wide predicates do not prevent the use of check-preds associated with more specific [paths](https://github.com/marick/structural-typing/wiki/Glossary#path). Consider:
 
 ```clojure
 user=> (type! :X map? {:x even?})
@@ -49,5 +49,7 @@ These two type descriptions are equivalent:
 
 ```clojure
 (type! :Odd odd?)
-(type! {[] [odd?]})
+(type! :Odd {[] [odd?]})
 ```
+
+Next: [[The-`implies`-predicate]]
