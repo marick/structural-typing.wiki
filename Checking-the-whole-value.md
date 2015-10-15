@@ -52,4 +52,4 @@ These two type descriptions are equivalent:
 (type! :Odd {[] [odd?]})
 ```
 
-Next: [[The-`implies`-predicate]]
+Next: [[The `implies` predicate|The-`implies`-predicate]]
