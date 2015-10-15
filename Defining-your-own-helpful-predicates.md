@@ -27,8 +27,10 @@ nil
 ```
 
 Defining a user-friendly predicate-creating function requires two things:
-1. Making sure the created predicate has a pleasant name (for when it's printed in paths or error messages).
-2. Picking an [explainer function](https://github.com/marick/structural-typing/wiki/Glossary#explainer-function) instead of the default "<place> should be `<name>`; it is `<value>`". 
+
+1. Giving the created predicate a pleasant name (for when it's printed in paths or error messages).
+
+2. Picking an [explainer function](https://github.com/marick/structural-typing/wiki/Glossary#explainer-function) instead of the default "[place] should be `[name]`; it is `[value]`". 
 
 This is made simpler by some helpers in `structural-typing.assist.predicate-defining`. Here they are in use:
 
