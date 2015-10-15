@@ -40,3 +40,5 @@ user=> (built-like :Short "ljkkdjkdjdkj")
 Value should be `short`; it is `"ljkkdjkdjdkj"`
 => nil
 ```
+
+Next: [[Defining your own helpful predicates]]
