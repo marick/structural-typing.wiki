@@ -1,4 +1,4 @@
-Normally, check-preds are all-or-nothing. For example:
+Normally, [check-preds](https://github.com/marick/structural-typing/wiki/Glossary#check-preds) are all-or-nothing. For example:
 
 ```clojure
 user=> (type! :Odd integer? odd?)
@@ -6,6 +6,7 @@ user=> (built-like :Odd "foo")
 Value should be `integer?`; it is `"foo"`
 Value should be `odd?`; it is `"foo"`
 => nil
+```
 
 That's usually appropriate (I assert). But if you want the value to be odd *only if* it's an integer, you can use the [`implies`](http://marick.github.io/structural-typing/structural-typing.preds.html#var-implies) predicate:
 
@@ -27,6 +28,27 @@ exists in a map, another must also exist".
 
 That can be written like this:
 
+```clojure
+user=> (type! :X (preds/implies :a (requires :b)))
+user=> (built-like :X {:a 1, :b 2})
+=> {:a 1, :b 2}
+user=> (built-like :X {:a 1})
+:b must exist and be non-nil
+=> nil
+```
+
+Two things to note about that:
+
+1. The first argument to `implies` is not treated as a check-pred. It does not ignore `nil`, and exceptions it throws are not treated as `false`.
+2. The second argument is a single value you might pass to `type!` - it is one bit of a condensed type description.
+
+Second can be expanded by `all-of`.
+
+Abbreviation for the common case.
+
+
+
+============================
 
 
 
