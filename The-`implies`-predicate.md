@@ -1,3 +1,6 @@
+... This is an unfinished page ...
+
+
 Normally, [check-preds](https://github.com/marick/structural-typing/wiki/Glossary#check-preds) are all-or-nothing. For example:
 
 ```clojure
