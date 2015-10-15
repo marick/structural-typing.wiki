@@ -20,4 +20,4 @@ As described in [an earlier part of this documentation](https://github.com/maric
                                         {:description string?}))
     ```
 
-Next: [[Checking structures without naming types]]
+Next: [[Multiple types can be checked at once]]
