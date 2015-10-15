@@ -12,3 +12,7 @@ When the type description is "compiled", the check-preds are [lifted](https://gi
 * The check-pred is not applied to `nil` values. (The current implementation follows the Clojure convention that missing values are represented as `nil`, so this means that all check-preds are [optional](https://github.com/marick/structural-typing/wiki/Incomplete-Structures#a-first-possibly-surprising-fact), except for `required-path`.)
 
 * A check-pred that ordinarily throws an exception instead is `false`. This means that when you declare a field `pos?`, both `-1` and `"foo"` are treated the same: as not positive. 
+
+All the check-preds are applied, even if an earlier one has failed.
+
+Next: [[Helpful-error-messages-from-anonymous-predicates]]
