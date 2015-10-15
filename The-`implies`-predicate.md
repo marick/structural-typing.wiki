@@ -28,6 +28,8 @@ exists in a map, another must also exist".
 
 That can be written like this:
 
+----------- start with `contains?` version, then switch to :a?
+
 ```clojure
 user=> (type! :X (preds/implies :a (requires :b)))
 user=> (built-like :X {:a 1, :b 2})
