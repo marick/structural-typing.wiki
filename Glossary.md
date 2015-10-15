@@ -33,6 +33,8 @@ Note that there are many pieces, more than one of which can refer to the same ke
 
 When a type is placed in a [type repo](#type-repo), the original description is also stored. It can be retrieved with [`origin`](http://marick.github.io/structural-typing/structural-typing.type.html#var-origin).
 
+#### explainer function
+
 #### leaf value
 
 Type descriptions contain paths that descend through a structure. The value at the end of the descent is a leaf value. These are the values that are passed to the check-preds.
