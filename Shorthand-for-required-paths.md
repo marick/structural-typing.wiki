@@ -1,4 +1,4 @@
-As described in [an earlier part of this documentation](https://github.com/marick/structural-typing/wiki/Incomplete-Structures#a-first-possibly-surprising-fact), keys may by default be missing. There are several ways to insist that keys be present. I refer you to the "what to do about it" section of the previous link for a description. To perhaps save you a click, here are examples and links to the API:
+As described in [an earlier part of this documentation](https://github.com/marick/structural-typing/wiki/Incomplete-Structures#a-first-possibly-surprising-fact), a missing substructure is not automatically a type error. There are several ways to insist that substructures be present. I refer you to the "what to do about it" section of the previous link for a description. To perhaps save you a click, here are examples and links to the API:
 
 * [required-path](http://marick.github.io/structural-typing/structural-typing.type.html#var-required-path)
     
@@ -19,3 +19,5 @@ As described in [an earlier part of this documentation](https://github.com/maric
                                         (includes :Colorful)
                                         {:description string?}))
     ```
+
+Next: [[Checking structures without naming types]]
