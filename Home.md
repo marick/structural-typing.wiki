@@ -18,7 +18,8 @@ Defining types
   * [[Helpful error messages from anonymous predicates]]
   * [[Defining your own helpful predicates]]
 * [[Shorthand for required paths]]
-* [[Checking structures without naming types]]
+* [[Multiple types can be checked at once]]
+  * [[Checking structure without naming types]]
 * [[Checking the whole value]]
   * [[The `implies` predicate]]
 
