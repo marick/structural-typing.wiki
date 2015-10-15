@@ -35,6 +35,8 @@ When a type is placed in a [type repo](#type-repo), the original description is 
 
 #### explainer function
 
+(Only relevant to predicate writers)
+
 Every *lifted* *check-pred* produces a set of *oopsies* when it fails. Each oopsie contains an explainer function, associated with the check-pred, that converts the oopsie into a string.
 
 #### leaf value
@@ -53,6 +55,8 @@ Predicates that appear in the right-hand side of a [canonical type description](
 They are also changed so that they take "extended values" as arguments and produce "oopsies" as results. An extended value contains the *whole value* that was passed to `built-like`, the *path* that was applied to find a substructure, and the *leaf value* that is the substructure. The original predicate is applied to the substructure. The predicate produces a list of *oopsies* (an empty list signifying success). The oopsies contain both the original extended values and information about the failure.
 
 #### oopsie
+
+(Only relevant to predicate writers)
 
 An oopsie represents the failure of a *check-pred* to accept a *leaf value*. It contains the information necessary to produce pleasing error messages. Oopsies are defined [here](http://marick.github.io/structural-typing/structural-typing.assist.oopsie.html#var-oopsie).
 
