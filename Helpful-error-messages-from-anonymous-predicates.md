@@ -13,7 +13,7 @@ Value should be `<custom-predicate>`; it is `"ljkkdjkdjdkj"`
 => nil
 ```
 
-One easy way to get more help is to take advantage of the fact that `fn` allows free-floating functions to be named:
+One easy way to see a better name is to take advantage of the fact that `fn` allows a name between it and the body:
 
 ```clojure
 user=> (type! :Short (fn short [x] (< (count x) 5)))
