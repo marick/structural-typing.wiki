@@ -35,7 +35,7 @@ Consider a path like `[:a 1 :c]`. There are four possible cases when it is appli
     {:a [{} 1]}
     ```
 
-    I wish that impossible structures always caused a type error, but there are edge cases that don't. Fixing them will be hard.
+    I wish that impossible structures always caused a type error, but there are [[edge cases|Requiring the existence of nested collections]] that don't. Fixing them will be hard.
 
 4. No matter what the path, a `nil` whole value is rejected:
 
