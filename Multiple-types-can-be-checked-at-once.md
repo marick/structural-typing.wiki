@@ -1,0 +1,17 @@
+The most common use of `built-like` is with a single type:
+
+```clojure
+user=> (built-like :Point {:x 1})
+```
+
+You can also name two types by enclosing them in a vector:
+
+```clojure
+user=> (built-like [:Colorful :Point] {:x 1})
+```
+
+You can also augment a type on the fly by adding any number of [condensed type descriptions](https://github.com/marick/structural-typing/wiki/Glossary#condensed-type-description) to the vector:
+
+```clojure
+user=> (built-like [:Point {:x odd?}] {:x 2})
+```
