@@ -45,3 +45,5 @@ This is made simpler by some helpers in `structural-typing.assist.predicate-defi
 The line at `1` is the name of the generated predicate, and the line at `2` creates the explanation function.
 
 For more complicated cases, see the [existing predicates](http://marick.github.io/structural-typing/structural-typing.preds.html).
+
+Next: [[Shorthand for required paths]]
