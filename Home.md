@@ -27,13 +27,3 @@ Gotchas
 * [[When impossible paths are missed]]
 
 [[Glossary]]
-
------------------
-
-Old stuff
-
-* [[All about condensed type descriptions]] (old)
-* [[What does it mean to require a path?]] (old)
-
-* [[Predicates that apply to a whole structure]]
-
