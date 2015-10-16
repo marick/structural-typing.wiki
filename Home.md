@@ -32,8 +32,6 @@ Gotchas
 
 Old stuff
 
-* [[Types are defined with predicates]] (old)
-* [[What can be in a path]] (old)
 * [[All about condensed type descriptions]] (old)
 * [[What does it mean to require a path?]] (old)
 
