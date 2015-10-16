@@ -64,7 +64,7 @@ An oopsie represents the failure of a [check-pred](#check-preds) to accept a [le
 
 #### path
 
-A path is a declarative program for descending into a structure to produce zero or more leaf values. For example, `[:a ALL :b]` takes a map, selects the `:a` value, expects to find a collection of some sort, selects all the elements, and - from each of them - selects the `:b` value.
+A path is a declarative program for descending into a structure to produce zero or more [leaf values](#leaf-value). For example, `[:a ALL :b]` takes a map, selects the `:a` value, expects to find a collection of some sort, selects all the elements, and - from each of them - selects the `:b` value.
 
 #### pipeline
 
