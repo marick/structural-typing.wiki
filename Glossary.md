@@ -52,7 +52,7 @@ Predicates that appear in the right-hand side of a [canonical type description](
 1. They always return `true` for `nil` values.
 2. If they throw and exception, the result is coerced to `false`.
 
-They are also changed so that they take "extended values" as arguments and produce "oopsies" as results. An extended value contains the [whole value](whole-value) that was passed to `built-like`, the [path](#path) that was applied to find a substructure, and the [leaf value](#leaf-value) that is the substructure. The original predicate is applied to the substructure. The predicate produces a list of [oopsies](#oopsie) (an empty list signifying success). The oopsies contain both the original extended values and information about the failure.
+They are also changed so that they take "extended values" as arguments and produce [oopsies](oopsie) as results. An extended value contains the [whole value](whole-value) that was passed to `built-like`, the [path](#path) that was applied to find a substructure, and the [leaf value](#leaf-value) that is the substructure. The original predicate is applied to the substructure. The predicate produces a list of oopsies (an empty list signifying success). The oopsies contain both the original extended values and information about the failure.
 
 #### oopsie
 
