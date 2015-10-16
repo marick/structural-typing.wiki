@@ -96,3 +96,5 @@ That is not the case for `implies`:
 user=> ( (preds/implies odd? pos?) 3)
 #object[clojure.lang.AFunction$1 0x1d280886 "clojure.lang.AFunction$1@1d280886"]
 ```
+
+Next: [[Home]]
