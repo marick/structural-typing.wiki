@@ -1,16 +1,21 @@
 *Warning: I am considering making this function more powerful. I* think *the change won't be breaking, but it might be.*
 
-Normally, [check-preds](https://github.com/marick/structural-typing/wiki/Glossary#check-preds) are all-or-nothing. For example:
+Normally, all [check-preds](https://github.com/marick/structural-typing/wiki/Glossary#check-preds) evaluated. Consider this type:
 
 ```clojure
 user=> (type! :Odd integer? odd?)
+```
+
+The fact that a value is not an integer doesn't prevent the `odd?` predicate from being checked:
+
+```clojure
 user=> (built-like :Odd "foo")
 Value should be `integer?`; it is `"foo"`
 Value should be `odd?`; it is `"foo"`
 => nil
 ```
 
-That's usually appropriate (I assert). But if you want the value to be odd *only if* it's an integer, you can use the [`implies`](http://marick.github.io/structural-typing/structural-typing.preds.html#var-implies) predicate:
+That's usually appropriate (I assert). But if you want to check that the value is odd *only if* it's an integer, you can use the [`implies`](http://marick.github.io/structural-typing/structural-typing.preds.html#var-implies) predicate:
 
 
 ```clojure
@@ -49,9 +54,6 @@ After all, `"hi"` is certainly not an positive number.
 
 Although the then-part is, in this case, a predicate, it can be any single [condensed type description](https://github.com/marick/structural-typing/wiki/Glossary#condensed-type-description). It happens that `odd?` is a condensed type that's shorthand for `{[] [odd?]}`: that is, it requires that the whole value given to `built-like` be odd or nil.
 
-Perhaps the most common use of `implies` is to say "if one key
-exists in a map, another must also exist". 
-
 The following example makes the "type" of the then-part more clear:
 
 ```clojure
@@ -73,7 +75,7 @@ user=> (type! :X (preds/implies :x :y
 
 That is, `implies` can take any number of if/then pairs. 
 
-That has the unfortunate consequence that `implies` is different than, say, `type!` in that it doesn't take any number of condensed type descriptions. If you want to say that the existence of `:x` implies that `:y` exists and is odd *and* `:z` exists and is even, you have to use `all-of`:
+An unfortunate consequence: all other functions that take condensed type descriptions can take any number of them, but `implies` can take only one. If you want to say that the existence of `:x` implies that `:y` exists and is odd *and* `:z` exists and is even, you have to use `all-of`:
 
 ```clojure
 user=> (type! :X (preds/implies :x (preds/all-of (requires :y :z) {:y odd?, :z even?})))
