@@ -37,7 +37,7 @@ When a type is placed in a [type repo](#type-repo), the original description is 
 
 (Only relevant to predicate writers)
 
-Every *lifted* *check-pred* produces a set of *oopsies* when it fails. Each oopsie contains an explainer function, associated with the check-pred, that converts the oopsie into a string.
+Every [lifted](#lifted-predicate) [check-pred](#check-preds) produces a set of [oopsies](#oopsie) when it fails. Each oopsie contains an explainer function, associated with the check-pred, that converts the oopsie into a string.
 
 #### leaf value
 
@@ -52,13 +52,13 @@ Predicates that appear in the right-hand side of a [canonical type description](
 1. They always return `true` for `nil` values.
 2. If they throw and exception, the result is coerced to `false`.
 
-They are also changed so that they take "extended values" as arguments and produce "oopsies" as results. An extended value contains the *whole value* that was passed to `built-like`, the *path* that was applied to find a substructure, and the *leaf value* that is the substructure. The original predicate is applied to the substructure. The predicate produces a list of *oopsies* (an empty list signifying success). The oopsies contain both the original extended values and information about the failure.
+They are also changed so that they take "extended values" as arguments and produce "oopsies" as results. An extended value contains the [whole value](whole-value) that was passed to `built-like`, the [path](#path) that was applied to find a substructure, and the [leaf value](#leaf-value) that is the substructure. The original predicate is applied to the substructure. The predicate produces a list of [oopsies](#oopsie) (an empty list signifying success). The oopsies contain both the original extended values and information about the failure.
 
 #### oopsie
 
 (Only relevant to predicate writers)
 
-An oopsie represents the failure of a *check-pred* to accept a *leaf value*. It contains the information necessary to produce pleasing error messages. Oopsies are defined [here](http://marick.github.io/structural-typing/structural-typing.assist.oopsie.html#var-oopsie).
+An oopsie represents the failure of a [check-pred](#check-preds) to accept a [leaf value](#leaf-value). It contains the information necessary to produce pleasing error messages. Oopsies are defined [here](http://marick.github.io/structural-typing/structural-typing.assist.oopsie.html#var-oopsie).
 
 #### path
 
@@ -66,7 +66,7 @@ A path is a declarative program for descending into a structure to produce zero 
 
 #### pipeline
 
-A series of functions that transforms one *whole value* into another. A pipeline may be a simple function built out of threading operators, like `(-> wv step1 step2 step3)`, or it may describe the behavior of an entire service. In either case, it can be useful to check the whole value at the beginning of the pipeline (to protect against bad input), at the end (to detect bugs), and at intermediate steps (for concise documentation of what the step produces).
+A series of functions that transforms one [whole value](#whole-value) into another. A pipeline may be a simple function built out of threading operators, like `(-> wv step1 step2 step3)`, or it may describe the behavior of an entire service. In either case, it can be useful to check the whole value at the beginning of the pipeline (to protect against bad input), at the end (to detect bugs), and at intermediate steps (for concise documentation of what the step produces).
 
 #### type-repo
 
