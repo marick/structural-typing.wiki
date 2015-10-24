@@ -1,6 +1,4 @@
-*Warning: I am considering making this function more powerful. I* think *the change won't be breaking, but it might be.*
-
-Normally, all [check-preds](https://github.com/marick/structural-typing/wiki/Glossary#check-preds) evaluated. Consider this type:
+Normally, all [check-preds](https://github.com/marick/structural-typing/wiki/Glossary#check-preds) are evaluated. Consider this type:
 
 ```clojure
 user=> (type! :Odd integer? odd?)
@@ -38,7 +36,12 @@ Value should be `odd?`; it is `4`
 nil
 ```
 
-#### The two parts of `implies`
+#### `implies` arguments are condensed type descriptions
+
+Both the `if-part` and `then-part` of an `implies` can be any single [condensed type description](https://github.com/marick/structural-typing/wiki/Glossary#condensed-type-description). Here is how you can check whether a map's `:y` value is odd when the `:x` value is an integer:
+
+
+
 
 The first predicate behaves like it would outside of `implies`, except that any exceptions it throws are turned into a `false` value:
 
