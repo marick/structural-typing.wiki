@@ -40,7 +40,39 @@ nil
 
 Both the `if-part` and `then-part` of an `implies` can be any single [condensed type description](https://github.com/marick/structural-typing/wiki/Glossary#condensed-type-description). Here is how you can check whether a map's `:y` value is odd when the `:x` value is an integer:
 
+```clojure
+user=> (type! :X (pred/implies {:x integer?} {:y odd?}))
+user=> (built-like :X {})
+{}
+user=> (built-like :X {:x 1 :y 3})
+{:x 1, :y 3}
+user=> (built-like :X {:x 1 :y 4})
+:y should be `odd?`; it is `4`
+nil
+```
 
+Here is how you can say that `:y` is required whenever `:x` is:
+
+```clojure
+user=> (type! :X (pred/implies (requires :x) (requires :y)))
+```
+
+Alternately, as shorthand:
+
+```clojure
+user=> (type! :X (pred/implies :x :y))
+```
+
+That notation makes a convenient way to say that two keys most both or neither be present:
+
+```clojure
+user=> (type! :X (pred/implies :x :y
+                               :y :x))
+```
+
+Note that `implies` can take many `if-then` pairs. Since any type description can be described by a single map (a [canonical type description](https://github.com/marick/structural-typing/wiki/Glossary#canonical-type-description)), that doesn't limit its power. It may be inconvenient, though. For that reason, you can use `all-of`:
+
+```
 
 
 The first predicate behaves like it would outside of `implies`, except that any exceptions it throws are turned into a `false` value:
