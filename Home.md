@@ -9,7 +9,7 @@ Configuration
 Defining types
 
 * [[Paths]]
-  * [[ALL and RANGE]]
+  * [[ALL, RANGE, and indexes]]
   * [[Explicitly branching paths]]
   * [[Paths from maps on the right-hand side]]
   * [[Predicates in paths]]
