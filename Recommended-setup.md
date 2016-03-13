@@ -1,59 +1,59 @@
+*Note: updated to 2.0*
+
 The `structural-typing.type` namespace contains both functions that create types and also those that check them. That's convenient for examples and playing around at the repl. In your code, I recommend you isolate type creation in one namespace, create in it checking functions that hide the type repo, and `require` that namespace in all the rest of your code. 
 
-[An example file that creates types](https://github.com/marick/structural-typing/blob/master/examples/monadic_define_1.clj)    
-[An example file that uses them](https://github.com/marick/structural-typing/blob/master/examples/monadic_use.clj)
-
-Here's an example stripped down to the essentials.
+Here is a simple [example](https://github.com/marick/structural-typing/blob/master/examples/monadic_define_1.clj). For variety, the type-repo is changed so that it throws an exception on error, rather than printing the error explanation to standard error.
 
 ```clojure
-(ns my.types
-  (:require [structural-typing.type :as type]
-            [structural-typing.preds :as preds]
-            ...)
-  ;; I know it's unfashionable, but in this case a separate `use` is clearer than :refer :all
-  (:use [structural-typing.type :exclude [built-like all-built-like
-                                          <>built-like <>all-built-like
-                                          built-like?]]))
+(ns definition
+  "An example of creating your own type namespace"
+  ;; Because this is all about tailoring structural-typing, the rare `:refer :all` is appropriate:
+  (:use structural-typing.type)
+  ;; Additional predefined predicates live here:
+  (:require [structural-typing.preds :as pred])
+  ;; They're not actually used in this example.
+  )
 
 (def type-repo
   (-> empty-type-repo
+      (replace-error-handler throwing-error-handler)
+
       (named :Point
              (requires :x :y)
-             {:x integer? :y integer?})
-
-      ...))
-
-(def built-like (partial type/built-like type-repo))
-(def all-built-like (partial type/all-built-like type-repo))
-(def <>built-like (partial type/<>built-like type-repo))
-(def <>all-built-like (partial type/<>all-built-like type-repo))
-(def built-like? (partial type/built-like? type-repo))
-
+             {:x integer? :y integer?})))
 ```
 
-Then use it from other namespaces:
+Other namespaces *could* use this type repo like this:
 
 ```clojure
-(ns my.services
-  (:require [my.types :as type])
-  ...)
+  (require '[structural-typing.type :as type])
+  (require 'myapp.mytypes :as mytypes)
 
-(defn frob [payload]
-  (some-> (type/checked :Point payload)
-          form-triangle
-          ...))
+  (type/built-like mytypes/type-repo :Point ok)
 ```
+
+That's pretty awkward:
+1. Requiring two namespaces to make use of one idea - checking my types?
+2. There are two entities - the namespace and the type repo - that really stand in for the same idea.
+
+Instead, we arrange for modified versions of all the usual type-checking functions to be exported from `mytypes`, by adding this to its end:
+
+```clojure
+(ensure-standard-functions type-repo)
+```
+
+Now other namespaces can do all of the following:
+
+```clojure
+  (require 'myapp.mytypes :as mytypes)
   
-... or, if you use the [Either monad](https://github.com/blancas/morph/wiki/Error-Handling-with-Either):
+  (def ok {:x 1 :y 1})
+  (mytypes/built-like? :Point ok)
 
-```clojure
-(defn frob [payload]
-   (monad-let [validated (type/checked :Point payload)
-               triangle (form-triangle validated)
-               ...]
-     (right ...)))
+  (mytypes/built-like :Point ok)
+  (mytypes/<>built-like ok :Point)
+
+  (mytypes/all-built-like :Point [ok ok])
+  (mytypes/<>all-built-like [ok ok] :Point)
 ```
-
-Tip: if you find yourself wanting more than one type repository, perhaps that's a sign your one project contains more than one [bounded context](http://martinfowler.com/bliki/BoundedContext.html). Perhaps you should have two projects?
-
 
