@@ -2,7 +2,7 @@
 
 The `structural-typing.type` namespace contains both functions that create types and also those that check them. That's convenient for examples and playing around at the repl. In your code, I recommend you isolate type creation in one namespace, create in it checking functions that hide the type repo, and `require` that namespace in all the rest of your code. 
 
-Here is a simple [example](https://github.com/marick/structural-typing/blob/master/examples/monadic_define_1.clj). For variety, the type-repo is changed so that it throws an exception on error, rather than printing the error explanation to standard error.
+Here is a simple [example](https://github.com/marick/structural-typing/blob/master/examples/definition.clj). For variety, the type-repo is changed so that it throws an exception on error, rather than printing the error explanation to standard error.
 
 ```clojure
 (ns definition
@@ -23,17 +23,19 @@ Here is a simple [example](https://github.com/marick/structural-typing/blob/mast
              {:x integer? :y integer?})))
 ```
 
-Other namespaces *could* use this type repo like this:
+Other namespaces *could* use this type repo as follows:
 
 ```clojure
-  (require '[structural-typing.type :as type])
-  (require 'myapp.mytypes :as mytypes)
-
+  (ns myapp.user
+    (:require [structural-typing.type :as type]
+              [myapp.mytypes :as mytypes]))
+  ...
   (type/built-like mytypes/type-repo :Point ok)
 ```
 
 That's pretty awkward:
-1. Requiring two namespaces to make use of one idea - checking my types?
+
+1. Requiring two namespaces to make use of one idea (checking my types)?
 2. There are two entities - the namespace and the type repo - that really stand in for the same idea.
 
 Instead, we arrange for modified versions of all the usual type-checking functions to be exported from `mytypes`, by adding this to its end:
@@ -42,10 +44,11 @@ Instead, we arrange for modified versions of all the usual type-checking functio
 (ensure-standard-functions type-repo)
 ```
 
-Now other namespaces can do all of the following:
+Now [other namespaces](https://github.com/marick/structural-typing/blob/master/examples/use.clj) can do all of the following:
 
 ```clojure
-  (require 'myapp.mytypes :as mytypes)
+  (ns myapp.user
+    (:require [myapp.mytypes :as mytypes]))
   
   (def ok {:x 1 :y 1})
   (mytypes/built-like? :Point ok)
