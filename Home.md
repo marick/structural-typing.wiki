@@ -32,7 +32,6 @@ But if you want named types, this section will help you use them.
 
 ## Basic type defining
 
-* [[How checking works]]
 * [[Path elements]] (the left-hand side of type maps)
 * [[Checkers]] (the right-hand side)
 * [[Some shorthand]]
@@ -40,6 +39,8 @@ But if you want named types, this section will help you use them.
 * [[Handling nil]]
 
 ## Some esoteric topics
+
+* Behind the scenes [[How checking and type definition works]]
 
 *Updating stopped here*
 
