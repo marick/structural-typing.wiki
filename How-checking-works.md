@@ -25,5 +25,32 @@ Once all the oopsies have been collected, `built-like` does one of two things:
 
 #### How type repos fit in
 
-It is called "in respect to" a particular type-repo, though that repo is often implicit. 
+Type repos provide something like macro substitution.
 
+`built-like` is always called "in respect to" a particular type-repo, though that repo is usually implicit. (There's a 3-argument variant that specifies it.)
+
+Let's consider this call:
+
+```clojure
+(type! :Point {:x integer? :y integer?})
+(built-like :Point {:x 1.3})
+```
+
+The first line canonicalizes the type description, does a bit of "compilation" for speed, and stashes it away. Where? Into the implicit global type repo.
+
+The second line does a map lookup to convert `:Point` into the compiled canonical version. Other than that, processing occurs as described in the previous section.
+
+More generally, canonicalization traverses type descriptions and replaces `(includes ...)` expressions with the referenced type description. That is, given this:
+
+```clojure
+(type! :ColorfulPoint (includes :Colorful)
+                             (includes :Point))
+```
+
+... the actual type description to be stored would look like this:
+
+```clojure
+(type! :ColorfulPoint {[:color] [rgb-string?]
+                       [:x] [required-path integer?]
+                       [:y] [required-path integer?]})
+```
