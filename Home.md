@@ -30,7 +30,7 @@ But if you want named types, this section will help you use them.
 
 *Updating stopped here*
 
-## Basics
+## Basic type defining
 
 * [[How checking works]]
 * [[Path elements]] (the left-hand side of type maps)
