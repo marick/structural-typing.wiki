@@ -40,7 +40,7 @@ But if you want named types, this section will help you use them.
 
 ## Some esoteric topics
 
-* Behind the scenes [[How checking and type definition works]]
+* Behind the scenes: [[How checking and type definition works|How checking works]]
 
 *Updating stopped here*
 
