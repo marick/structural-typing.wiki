@@ -28,7 +28,7 @@ But if you want named types, this section will help you use them.
 
 * Instead of using `some->` and `nil`, you might want to roll monadically and return different types for success and failure. [[Using the Either monad]] shows you how to do that. It's a tiny bit more complicated than the logging case because you have to think about the definitions of the basic functions, specifically the predicate `built-like?`. 
 
-*Updating stopped here*
+
 
 ## Basic type defining
 
@@ -41,7 +41,7 @@ But if you want named types, this section will help you use them.
 
 ## Some esoteric topics
 
-
+*Updating stopped here*
 
 ## (OLD) Defining types
 
