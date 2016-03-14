@@ -4,6 +4,14 @@
 
 ## Real-life setup and configuration
 
+You don't actually have to define types at all. You can always use `built-like` and friends with explicit "inline" descriptions of what you expect a structure to look like:
+
+```clojure
+(type/built-like {:x integer?, :y integer?} {...})
+```
+
+But if you want named types, this section will help you use them.
+
 * I recommend you encapsulate groups of related types in [type repos](https://github.com/marick/structural-typing/wiki/Glossary#type-repo) that live in namespaces. The [[recommended setup]] shows how to do that, and also how to make calling `built-like` and similar functions more convenient for client code. 
 
 * You probably don't want to print error messages to standard output. The page just linked to shows you how to make `built-like` throw exceptions instead. But you are most likely to want to pass messages to your favorite logging library. [[Using a logging library]] shows how. It also shows some simple customization of error outputs. So, for example, if your log destination handles multi-line messages nicely, you can send it log messages like this:
