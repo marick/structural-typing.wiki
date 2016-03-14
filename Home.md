@@ -2,10 +2,25 @@
 
 *Pages that have been updated to 2.0 are so identified.*
 
-Configuration       
-* [[Recommended setup]] (including throwing explanations rather than printing them)
-* [[Using a logging library]] (including customization of how errors are reported)
-* [[Using the Either monad]] (and slightly more involved customization)
+## Real-life setup and configuration
+
+* I recommend you encapsulate groups of related types in [type repos](https://github.com/marick/structural-typing/wiki/Glossary#type-repo) that live in namespaces. The [[recommended setup]] shows how to do that, and also how to make calling `built-like` and similar functions more convenient for client code. 
+
+* You probably don't want to print error messages to standard output. The page just linked to shows you how to make `built-like` throw exceptions instead. But you are most likely to want to pass messages to your favorite logging library. [[Using a logging library]] shows how. It also shows some simple customization of error outputs. So, for example, if your log destination handles multi-line messages nicely, you can send it log messages like this:
+
+```clojure
+       user=> (timbre-define-2/built-like :Point {:x 1.1, :color "green"})
+       16-03-14 21:33:05 xylophone ERROR [timbre-define-2:?] - Type failure while checking this:
+       {:x 1.1, :color "green"}
+
+       :x should be `integer?`; it is `1.1`
+       :y does not exist
+```
+       (It also shows how to send multiple lines.)
+
+* Instead of using `some->` and `nil`, you might want to roll monadically and return different types for success and failure. [[Using the Either monad]] shows you how to do that. It's a tiny bit more complicated than the logging case because you have to think about the definitions of the basic functions, specifically the predicate `built-like?`. 
+
+*Updating stopped here*
 
 Things you should not forget
 
