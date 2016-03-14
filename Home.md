@@ -22,12 +22,20 @@
 
 *Updating stopped here*
 
-Things you should not forget
+## Basics
 
-* [[Structures are, by default, assumed to be incomplete|Incomplete Structures]]      
-* [[There are no relationships between type names]]
+* [[How checking works]]
+* [[Path elements]] (the left-hand side of type maps)
+* [[Checkers]] (the right-hand side)
+* [[Some shorthand]]
+* [[Handling truncated structures]]
+* [[Handling nil]]
 
-Defining types
+## Some esoteric topics
+
+
+
+## (OLD) Defining types
 
 * [[Paths]]
   * [[ALL, RANGE, and indexes]]
@@ -44,7 +52,10 @@ Defining types
 * [[Checking the whole value]]
   * [[The `implies` predicate]]
 
-Gotchas
+## Let's talk gotchas
 * [[When impossible paths are missed]]
+* [[Structures are, by default, assumed to be incomplete|Incomplete Structures]]      
+* [[There are no relationships between type names]]
 
-[[Glossary]]
+
+## [[Glossary]]
