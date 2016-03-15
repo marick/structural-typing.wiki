@@ -30,7 +30,7 @@ But if you want named types, this section will help you use them.
 
 
 
-## Basic type defining
+## Defining types
 
 * [[Path elements]] (the left-hand side of type maps)
 * [[Checkers]] (the right-hand side)
