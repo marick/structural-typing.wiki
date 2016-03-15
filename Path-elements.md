@@ -30,7 +30,8 @@ A canonical type description looks like this: `{[`*path*`] [`*checkers*`]...}`. 
     (built-like {[:a map? :b] [even?]} {:a [1 2 3]}) ; nothing is checked
     ;; Compare the above to:
     (built-like {[:a      :b] [even?]} {:a [1 2 3]}) 
-    ;; which produces: [:a :b] encountered `[1 2 3]` when a map or record was expected
+    ;; which produces: 
+    ;;    [:a :b] encountered `[1 2 3]` when a map or record was expected
     ````
 
 #### In long
