@@ -76,7 +76,7 @@ What happens if a path is too long for a structure - such as following [:a :b] i
     => nil
     ```
 
-    Maps are rejected because I think that an attempt to descend into each of the key-value pairs making up the map is awfully likely to indicate the whole value had a map where it shouldn't have. Far more likely, in fact, than that descending into a map as a collection of pairs provides some useful checking that couldn't be done more clearly otherwise. But I could be convinced to change my mind.
+    Maps are rejected because I think that an attempt to descend into each of the key-value pairs making up the map is awfully likely to indicate a map is where it didn't belong. Far more likely, in fact, than that descending into a map as a collection of pairs provides some useful checking that couldn't be done more clearly otherwise. But I could be convinced to change my mind.
 
 * **RANGE** and **integers** require a sequential collection
 
@@ -90,7 +90,7 @@ What happens if a path is too long for a structure - such as following [:a :b] i
     => nil
     ```
 
-Given that collections like sets and maps are unordered, selecting a range of indexes makes no sense.
+    Given that collections like sets and maps are unordered, selecting a range of indexes makes no sense.
 
 * **Predicates** that blow up count as falsey.
 
