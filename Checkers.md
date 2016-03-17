@@ -1,3 +1,5 @@
+*Updated to 2.0. That adds literals, since 1.0 only had functions.*
+
 Checkers may be functions or literals. Functions are applied to [leaf values](https://github.com/marick/structural-typing/wiki/Glossary#leaf-value). Most literals are checked against leaf values with `=`. Some types of literals, most notably regular expressions, are handled specially. That special handling can be skipped by using the `exactly` checker: `(exactly #"foo")`.
 
 In all cases, two events are special:
