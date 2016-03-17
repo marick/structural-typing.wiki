@@ -2,6 +2,10 @@
 
 ### A general rule
 
+**Checkers, *including literals*, are not applied to `nil` values**
+
+Crazy, you say? Read on.
+
 Ideally, "a structure with a leaf value `nil`" would be a different thing than "a structure truncated so that there is no leaf value". However, Clojure readily converts from missing to `nil`. For example, extracting values from a map does that:
 
 ```clojure
