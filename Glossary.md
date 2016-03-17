@@ -43,6 +43,10 @@ Every [lifted](#lifted-predicate) [check-pred](#check-preds) produces a set of [
 
 Type descriptions contain paths that descend through a structure. The value at the end of the descent is a leaf value. These are the values that are passed to the check-preds.
 
+#### literals
+
+TBW
+
 #### lifted predicate
 
 (Only relevant to predicate writers)
