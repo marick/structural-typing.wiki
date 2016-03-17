@@ -34,6 +34,7 @@ But if you want named types, this section will help you use them.
 
 * [[Path elements]] (the left-hand side of type maps)
 * [[Checkers]] (the right-hand side)
+* [[Misshapen structures]]
 * [[Truncated structures]]
 * [[The problem of nil]]
 * [[Some shorthand]]
