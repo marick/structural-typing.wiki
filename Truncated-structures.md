@@ -35,7 +35,7 @@ The rest of this page describes what it means for values to be missing. Note tha
     => nil
     ```
 
-* For **ALL**, no collection can have missing elements
+* For **ALL**, missing elements are never an issue.
 
 * **RANGE** and **integers** can have missing elements when indexes are out of range.
 
