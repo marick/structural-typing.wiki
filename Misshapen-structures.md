@@ -1,3 +1,5 @@
+*Updated to 2.0. Handling of misshapen structures was much more crude in 1.X*
+
 If a structure is so misshapen that, for example, `built-like` tries to follow the path `[:a :b]` into `{:a 1}`, an error results. These errors are handled the same as errors from failing checkers. For example:
 
 ```clojure
