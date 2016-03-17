@@ -1,3 +1,5 @@
+*2.0 is very similar to 1.X, but this description is focused on 2.0, so parts might not be true of 1.X*
+
 `built-like` is the core function. 
 
 #### Let's ignore type repos for the moment
