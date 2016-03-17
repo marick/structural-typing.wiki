@@ -79,32 +79,3 @@ user=> (built-like {:a 5} {:a nil})
 
 I can't pretend don't find all this troubling, but I don't have a better solution.
 
-
-# STOPPED
-
-### Descending
-
-By default, `built-like` follows Clojure's lead:
-
-**ALL** treats `nil` as, for example, `map` does:
-
-```clojure
-user=> (map inc nil)
-()
-```
-
-`nil` is treated as an empty array. (The result is that there are no elements to be presented to checkers.)
-
-An **integer** applied to `nil` behaves as `nth` does:
-
-```clojure
-user=> (nth nil 2)
-nil
-```
-
-What if the sequence is too short to have an element with that index. Clojure is somewhat inconsistent here. For example, `(nth [0] 1)` throws an exception, but `(second [0])` returns `nil`. `built-like` will also return `nil`.
-
-
-
-
-### Checking
