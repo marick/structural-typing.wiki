@@ -1,3 +1,5 @@
+*Updated to 2.0. 1.X handled truncated structures much more crudely.*
+
 As noted in the [README](https://github.com/marick/structural-typing#the-justification-of-some-seemingly-odd-design-choices), a big part of the motivation for this library is helping with the gradual building-up of complex structures. As such, its default behavior is to be tolerant when a type description's path descends into nothingness. Here's an example:
 
 ```clojure
