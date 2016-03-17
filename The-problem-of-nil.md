@@ -1,3 +1,5 @@
+*Relevant to both 2.0 and 1.X, though the 2.0 handling is more principled*
+
 `nil` presents two problems: what should happen when `built-like` encounters `nil` when descending a path? And how should [[checkers]] behave when they encounter nils?
 
 ### A general rule
