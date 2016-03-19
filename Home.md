@@ -4,7 +4,7 @@
 
 ## [[Real-life setup and configuration]]
 
-## Paths and checkers
+## By way of definition
 
 Here are three examples of the use of `built-like`:
 
@@ -25,7 +25,9 @@ The third example shows it taking two [condensed type descriptions](https://gith
  [:b] [required-path]}
 ```
 
-A canonical type description is just a map with paths as keys and vectors of checkers as values. 
+A canonical type description is just a map with paths as keys and vectors of functions [checkers|https://github.com/marick/structural-typing/wiki/Glossary#checkers] as values. 
+
+## Paths and checkers 
 
 Each path is used to descend into a [whole value](https://github.com/marick/structural-typing/wiki/Glossary#whole-value) to discover a set of [leaf values](https://github.com/marick/structural-typing/wiki/Glossary#leaf-value) that are checked by the checkers. 
 
