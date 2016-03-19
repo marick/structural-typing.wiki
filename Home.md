@@ -25,24 +25,28 @@ The third example shows it taking two [condensed type descriptions](https://gith
  [:b] [required-path]}
 ```
 
-* [[Path elements]] (what can be in the left-hand side)
-* [[Checkers]] (what can be in the right-hand side)
-
-## Descending into structures
+A canonical type description is just a map with paths as keys and vectors of checkers as values. 
 
 Each path is used to descend into a [whole value](https://github.com/marick/structural-typing/wiki/Glossary#whole-value) to discover a set of [leaf values](https://github.com/marick/structural-typing/wiki/Glossary#leaf-value) that are checked by the checkers. 
 
-What happens, though, when odd values get in the way of path traversal?
+* [[Path elements]] (what can be in the left-hand side)
+* [[Checkers]] (what can be in the right-hand side)
+
+Importantly, canonical type descriptions contain *no* type signifiers. That's the essence of structural typing: type names are ephemeral. If my `:Line` type, built by including `:Point` elements, produces the same canonical type description as your `:Strecke` that uses `:Punkt` elements, they are the same type.
+
+## Descending into structures
+
+The happy path is when the path matches the whole value. What happens, though, when the next path element is `:a` and the descent is positioned at a vector? Or if the path `[:a :b :c]` is applied to the empty map?
 
 * [[Misshapen structures]]
 * [[Truncated structures]]
 * [[The problem of nil]]
 
-## Some shorthand
+## Shorthand for condensed type descriptions
 
-* [[Shorthand for rejecting nil and missing values]]
-* [[Paths from maps on the right-hand side]]
-* [[Including type signifiers in type definitions]]
+* [[Rejecting nil and missing values]]
+* [[Paths from maps where checkers belong|Paths from maps on the right-hand side]]
+* [[Including type signifiers in type definitions]] (Building Lines out of Points)
 * [[Explicitly branching paths]]
 * [[Describing the whole value|Checking the whole value]]
 
