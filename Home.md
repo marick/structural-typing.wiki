@@ -25,7 +25,7 @@ The third example shows it taking two [condensed type descriptions](https://gith
  [:b] [required-path]}
 ```
 
-A canonical type description is just a map with paths as keys and vectors of functions [checkers](https://github.com/marick/structural-typing/wiki/Glossary#checkers) as values. 
+A canonical type description is just a map with paths as keys and vectors of functions ([checkers](https://github.com/marick/structural-typing/wiki/Glossary#checkers)) as values. 
 
 ## Paths and checkers 
 
