@@ -1,4 +1,6 @@
-Checkers are functions that are applied to [[non-nil|the problem of nil] [leaf values](https://github.com/marick/structural-typing/wiki/Glossary#leaf-value). As usual, both `false` and `nil` return values count as a failure; all other values count as success. Any exception thrown is caught, and the check is considered `false`.
+Checkers are functions that are applied to [leaf values](https://github.com/marick/structural-typing/wiki/Glossary#leaf-value), but only those that are *non-nil* (See [[the problem of nil]].) 
+
+As usual, both `false` and `nil` return values count as a failure; all other values count as success. Any exception thrown is caught, and converted to `false`.
 
 ### Pseudocheckers
 
