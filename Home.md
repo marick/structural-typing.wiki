@@ -8,14 +8,18 @@
 
 * [[Path elements]] (the left-hand side of type maps)
 * [[Checkers]] (the right-hand side)
+* [[Paths from maps on the right-hand side]]
+* [[Type definitions are shorthand]]
+
+## Handling odd values encountered on the way to leaf values
+
 * [[Misshapen structures]]
 * [[Truncated structures]]
 * [[The problem of nil]]
 
 ## Some shorthand
 * [[Shorthand for rejecting nil and missing values]]
-* [[Paths from maps on the right-hand side]]
-* [[Type definitions are shorthand]]
+
 * [[Explicitly branching paths]]
 
 
