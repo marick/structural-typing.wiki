@@ -32,8 +32,6 @@ Each path is used to descend into a [whole value](https://github.com/marick/stru
 * [[Path elements]] (what can be in the left-hand side)
 * [[Checkers]] (what can be in the right-hand side)
 
-Importantly, canonical type descriptions contain *no* type signifiers. That's the essence of structural typing: type names are ephemeral. If my `:Line` type, built by including `:Point` elements, produces the same canonical type description as your `:Strecke` that uses `:Punkt` elements, they are the same type.
-
 ## Descending into structures
 
 The happy path is when the path matches the whole value. What happens, though, when the next path element is `:a` and the descent is positioned at a vector? Or if the path `[:a :b :c]` is applied to the empty map?
