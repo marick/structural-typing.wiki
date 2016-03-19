@@ -4,24 +4,47 @@
 
 ## [[Real-life setup and configuration]]
 
-## Defining types
+## Paths and checkers
 
-* [[Path elements]] (the left-hand side of type maps)
-* [[Checkers]] (the right-hand side)
-* [[Paths from maps on the right-hand side]]
-* [[Type definitions are shorthand]]
+Here are three examples of the use of `built-like`:
 
-## Handling odd values encountered on the way to leaf values
+```clojure
+(built-like :Point {...})
+(built-like [:Colorful :Point] {...})
+(built-like [(requires :a :b) {:a odd?}] {...})
+```
+
+In the first example, `built-like` is given a [type signifier](https://github.com/marick/structural-typing/wiki/Glossary#type-signifier). ("Signifier" just means "name", but it's a string easier to search for in the source.) That signifier is looked up in a [type-repo](https://github.com/marick/structural-typing/wiki/Glossary#type-repo). (When one is not explicitly given, a default one is used.) The result of the lookup is a compiled [canonical type description](https://github.com/marick/structural-typing/wiki/Glossary#canonical-type-description) (explained in a moment).
+
+The second example shows that `built-like` can work with more than one type at a time. It produces the same errors as it would for both taken individually. 
+
+The third example shows it taking two [condensed type descriptions](https://github.com/marick/structural-typing/wiki/Glossary#condensed-type-description). They are combined into a single canonical description which, in this case, would look like this:
+
+```clojure
+{[:a] [required-path odd?]
+ [:b] [required-path]}
+```
+
+* [[Path elements]] (what can be in the left-hand side)
+* [[Checkers]] (what can be in the right-hand side)
+
+## Descending into structures
+
+Each path is used to descend into a [whole value](https://github.com/marick/structural-typing/wiki/Glossary#whole-value) to discover a set of [leaf values](https://github.com/marick/structural-typing/wiki/Glossary#leaf-value) that are checked by the checkers. 
+
+What happens, though, when odd values get in the way of path traversal?
 
 * [[Misshapen structures]]
 * [[Truncated structures]]
 * [[The problem of nil]]
 
 ## Some shorthand
+
 * [[Shorthand for rejecting nil and missing values]]
-
+* [[Paths from maps on the right-hand side]]
+* [[Including type signifiers in type definitions]]
 * [[Explicitly branching paths]]
-
+* [[Describing the whole value|Checking the whole value]]
 
 
 ## Some esoteric topics
@@ -53,5 +76,5 @@
 * [[Shorthand for required paths]]
 * [[Multiple types can be checked at once]]
   * [[Checking structure without naming types]]
-* [[Checking the whole value]]
+
   
