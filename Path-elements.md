@@ -1,6 +1,6 @@
 *Updated to 2.0 - note that 2.0 path elements are a superset of 1.0*
 
-A canonical type description looks like this: `{[`*path*`] [`*checkers*`]...}`. This page is about what can be in the *path*. For readability, the brackets will be omitted sometimes: `{:a even?}` instead of `{[:a] [even?]}`.
+This page is about what can be in the *path*. For readability, the brackets will be omitted sometimes: `{:a even?}` instead of `{[:a] [even?]}`.
 
 * **Keywords** and **strings** descend into maps and records.
 
