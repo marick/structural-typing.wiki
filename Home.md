@@ -11,20 +11,36 @@
 * [[Misshapen structures]]
 * [[Truncated structures]]
 * [[The problem of nil]]
-* [[Some shorthand]]
+
+## Some shorthand
+* [[Shorthand for rejecting nil and missing values]]
+* [[Paths from maps on the right-hand side]]
+* [[Type definitions are shorthand]]
+* [[Explicitly branching paths]]
+
+
 
 ## Some esoteric topics
 
+* [[Better error messages from anonymous checkers]]
+* [[Overriding default error explanations]]
 * Behind the scenes: [[How checking and type definition works|How checking works]]
+* [[The `implies` predicate]]
 
-*Updating stopped here*
+
+## Let's talk gotchas
+* [[When impossible paths are missed]]
+* [[Structures are, by default, assumed to be incomplete|Incomplete Structures]]      
+* [[There are no relationships between type names]]
+
+
+## [[Glossary]]
+
 
 ## (OLD) Defining types
 
 * [[Paths]]
   * [[ALL, RANGE, and indexes]]
-  * [[Explicitly branching paths]]
-  * [[Paths from maps on the right-hand side]]
   * [[Predicates in paths]]
   * [[Error cases]]
 * [[Predicate (check-pred) lists]] (the right-hand side)
@@ -34,12 +50,4 @@
 * [[Multiple types can be checked at once]]
   * [[Checking structure without naming types]]
 * [[Checking the whole value]]
-  * [[The `implies` predicate]]
-
-## Let's talk gotchas
-* [[When impossible paths are missed]]
-* [[Structures are, by default, assumed to be incomplete|Incomplete Structures]]      
-* [[There are no relationships between type names]]
-
-
-## [[Glossary]]
+  
