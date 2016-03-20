@@ -71,16 +71,18 @@ user=> (type! :X (pred/implies :x :y
                                :y :x))
 ```
 
-Note that `implies` can take many `if-then` pairs. Since any type description can be described by a single map (a [canonical type description](https://github.com/marick/structural-typing/wiki/Glossary#canonical-type-description)), that doesn't limit its power. It may be inconvenient, though. For that reason, you can use `all-of`:
+Note that `implies` can take many `if-then` pairs. The second of the pair is a *single* condensed type description. That differs from the rest of the library, where you can usually give many.
+
+Since any type description can be described by a single map (a [canonical type description](https://github.com/marick/structural-typing/wiki/Glossary#canonical-type-description)), this restriction doesn't *really* limit `implies`. It may be inconvenient, though. For that reason, you can use `all-of`:
 
 ```clojure
 user=> (type! :X (pred/implies :point
                                (pred/all-of {:point (includes :Point)}
-                                             (requires [:point :color]))))
+                                            (requires [:point :color]))))
 user=> (built-like :X {:point 1 :color 2})
-[:point :color] is not a path into `{:point 1, :color 2}`
-[:point :x] is not a path into `{:point 1, :color 2}`
-[:point :y] is not a path into `{:point 1, :color 2}`
+[:point :color] encountered `1` when a map or record was expected
+[:point :x] encountered `1` when a map or record was expected
+[:point :y] encountered `1` when a map or record was expected
 => nil
 ```
 #### A gotcha
