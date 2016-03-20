@@ -1,7 +1,3 @@
-*Important: As I get time, I'm transitioning this documentation to describe the 2.0 version. Although it requires little to no code change, 2.0 shifts some of the underlying terminology/ideas. So there might be some confusion or dead links. My apologies.*
-
-*Pages that have been updated to 2.0 are so identified.*
-
 ## [[Real-life setup and configuration]]
 
 ## Paths and checkers 
