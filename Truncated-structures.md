@@ -1,5 +1,3 @@
-*Updated to 2.0. 1.X handled truncated structures much more crudely.*
-
 As noted in the [README](https://github.com/marick/structural-typing#the-justification-of-some-seemingly-odd-design-choices), a big part of the motivation for this library is helping with the gradual building-up of complex structures. As such, its default behavior is to be tolerant when a type description's path descends into nothingness. Here's an example:
 
 ```clojure
@@ -19,7 +17,7 @@ user=> (built-like {[:a :b] [reject-missing even?]}
 => nil
 ```
 
-The rest of this page describes what it means for values to be missing. Note that `nil` can be handled several ways, as is described in [[the problem of nil]].
+The rest of this page describes what it means for values to be missing. (Note: In Clojure, `nil` and "missing" are often conflated. See [[the problem of nil]].)
 
 * **Keywords** and **strings** can be missing from maps or records
 
@@ -49,9 +47,9 @@ The rest of this page describes what it means for values to be missing. Note tha
     [0] should be `even?`; it is `1`
     => nil
 
-    user=> (built-like {[88] even?} 
-                       [1 2])
-    [1 2]
+    user=> (built-like {[:a 88] even?} 
+                       {:a [1 2]})
+    {:a [1 2]}
     ```
 
     ... but errors are produced with `reject-missing`:
