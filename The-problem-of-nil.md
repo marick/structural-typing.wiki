@@ -75,9 +75,9 @@ user=> (built-like {:a (pred/exactly 5)} {:a nil})
 
 I can't pretend don't find all this troubling, but I don't have a better solution.
 
-## Path traversal and `nil` (without `reject-nil`)
+### Path traversal and `nil` (without `reject-nil`)
 
-The different path elements behave roughly like their clojure equivalents. While each path element's mechanism is slightly different, the effective result is that a path element encountering `nil` will produce zero or more `nil`, with the result that no checker is applied to any leaf value.
+The different path elements behave roughly like their Clojure equivalents. While each path element's mechanism is slightly different, the effective result is that a path element encountering `nil` will produce zero or more nils, with the result that no checker is applied to any leaf value.
 
 The case of predicates in the path deserves a little more elaboration. Consider this:
 
@@ -91,7 +91,7 @@ When applied to `nil`, `even?` will throw an exception. That's treated as `false
 [2] should be `neg?`; it is `44`
 ```
 
-## The effect of `reject-nil` (and `required-path`)
+### The effect of `reject-nil` (and why you should prefer `required-path`)
 
 `reject-nil` will cause a `nil` whole value to be rejected.
 
@@ -99,6 +99,7 @@ When applied to `nil`, `even?` will throw an exception. That's treated as `false
 user=> (built-like {[] [string? reject-nil]} nil)
 The whole value should not be `nil`
 => nil
+```
 
 It also causes any path element to produce an error whenever it encounters a nil value:
 
@@ -111,7 +112,9 @@ user=> (built-like {[ALL :a :b] [even? reject-nil]}
 => nil
 ```
 
-Notice that the path in the error message identifies the location of the `nil`. Because Clojure tends to generate nils for missing values, a pure `reject-nil` error can be ambiguous:
+Notice that the path in the error message identifies the location of the `nil`. 
+
+Because Clojure tends to generate nils for missing values, a pure `reject-nil` error can be ambiguous:
 
 ```clojure
 user=> (built-like {[ALL :a :b] [even? reject-nil]} 
