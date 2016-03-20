@@ -44,7 +44,3 @@ Although you can, and often do, use canonical type descriptions, you'll often in
 * [[Redefining types used in definitions of other types]]
 
 ## [[Glossary]]
-
-
-[[old pages]]
-
