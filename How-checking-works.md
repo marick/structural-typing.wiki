@@ -22,7 +22,7 @@ Once all the oopsies have been collected, `built-like` does one of two things:
 
 Type repos provide something like macro substitution.
 
-`built-like` is always called "in respect to" a particular type-repo, though that repo is usually implicit. (There's a 3-argument variant that specifies it.)
+`built-like` is always called "with respect to" a particular type-repo, though that repo is usually implicit. (There's a 3-argument variant that specifies it.)
 
 Let's consider this call:
 
@@ -33,19 +33,34 @@ Let's consider this call:
 
 The first line canonicalizes the type description, does a bit of "compilation" for speed, and stashes it away. Where? Into the implicit global type repo.
 
-The second line does a map lookup to convert `:Point` into the compiled canonical version. Other than that, processing occurs as described in the previous section.
+The second line does a map lookup to convert `:Point` into the compiled canonical version. Other than that, `built-like` processing occurs as described in the previous section.
 
-More generally, canonicalization traverses type descriptions and replaces `(includes ...)` expressions with the referenced type description. That is, given this:
+#### Building up types
+
+Type descriptions can refer to already-defined types via the `(includes <oldtype>)` expression. `includes` looks up the type by its name and replaces it with the canonicalized type description. Canonicalization then merges that type description into the larger one it's currently building. That is, given this:
 
 ```clojure
 (type! :ColorfulPoint (includes :Colorful)
-                             (includes :Point))
+                      (includes :Point))
 ```
 
 ... the actual type description to be stored would look like this:
 
 ```clojure
 (type! :ColorfulPoint {[:color] [rgb-string?]
-                       [:x] [required-path integer?]
-                       [:y] [required-path integer?]})
+                       [:x] [integer?]
+                       [:y] [integer?]})
+```
+
+And for this:
+
+```clojure
+(type! :Points {[ALL] (includes :Point)})
+```
+
+... the resulting canonical type description would look like this:
+
+```clojure
+(type! :Points {[ALL :x] [integer?]
+                [ALL :y] [integer?]})
 ```
