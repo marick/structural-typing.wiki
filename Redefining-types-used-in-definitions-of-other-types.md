@@ -1,15 +1,20 @@
-A type's name is only used to look up its [canonical description](https://github.com/marick/structural-typing/wiki/Glossary#canonical-type-description) in a [type-repo](https://github.com/marick/structural-typing/wiki/Glossary#type-repo). Two different names can be the same type:
+[Condensed type descriptions](https://github.com/marick/structural-typing/wiki/Glossary#condensed-type-description) are "compiled" into [canonical descriptions](https://github.com/marick/structural-typing/wiki/Glossary#canonical-type-description) before being stored in a [type-repo](https://github.com/marick/structural-typing/wiki/Glossary#type-repo).
+
+Condensed type descriptions contain *no* references to other types. Consider two definitions of an `:Arrow` type. The first builds on top of `:Point`:
 
 ```clojure
-(type! :Point (requires :x :y))
-(type! :Dot (requires :x :y))
+user=> (type! :Point (requires :x :y))
+user=> (type! :Arrow {(each-of :head :tail) (includes :Point)})
 ```
 
-Similarly, there's no difference between including a type and spelling it out explicitly. Therefore, the following types are the same:
+The second doesn't use `:Point`:
 
 ```clojure
-(type! :Arrow {(each-of :head :tail) (includes :Point)})
-(type! :Arrow {(each-of :head :tail) {:x required-path, :y required-path}})
+user=> (type! :Arrow {(each-of :head :tail) {:x required-path, :y required-path}})
 ```
 
-Moreover, the name of the included type is immediately forgotten. If, after the above, you redefined `:Point`, `:Arrow` would *not* be affected.
+Those two definitions result in the *identical* canonical type description.
+
+Suppose you used the first version, the one that builds on `:Point`. A possible gotcha: if you now redefine `:Point`, that change has **no effect** on `:Arrow`. 
+
+So: put all groups of related types in the same namespace. And reload it when you change any type.
