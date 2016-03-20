@@ -49,4 +49,4 @@ Note that, unlike `requires`, `exactly-keys` only allows keys (keywords or integ
 (type! :X {[:user :name] [(preds/at-most-keys :naming-tradition :parts)]})
 ```
 
-But whereas `exactly-keys` will cause a type failure if the substructure were missing, say, `:naming-tradition], `at-most-keys` will not. Both will complain if there's an extraneous value at `[:user :name]`, such as `:nickname`.
+But whereas `exactly-keys` will cause a type failure if the substructure were missing, say, `:naming-tradition`, `at-most-keys` will not. Both will complain if there's an extraneous value at `[:user :name]`, such as `:nickname`.
