@@ -27,7 +27,6 @@ Although you can, and often do, use canonical type descriptions, you'll often in
 
 * [[Rejecting nil and missing values|Shorthand for rejecting nil and missing values]]
 * [[Paths from maps where checkers belong|Paths from maps on the right-hand side]]
-* [[Including type signifiers in type definitions]] (Building lines out of points)
 * [[Explicitly branching paths]]
 * [[Describing the whole value|Checking the whole value]]
 
