@@ -35,5 +35,5 @@ One note on `requires-mentioned-paths`: you have to mention a path for it to be 
                                     (requires :c)))
 ```
 
-You're being **very emphatic** that `:x` is required (by stating it twice). That doesn't hurt; the duplication will be removed when the [canonical type description](https://github.com/marick/structural-typing/wiki/Glossary#canonical-type-description) is created.
+You're being **very emphatic** that `:c` is required (by stating it twice). That doesn't hurt; the duplication will be removed when the [canonical type description](https://github.com/marick/structural-typing/wiki/Glossary#canonical-type-description) is created.
 
