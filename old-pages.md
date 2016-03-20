@@ -1,5 +1,5 @@
 
-## Let's talk gotchas
+
 * [[When impossible paths are missed]]
 * [[Structures are, by default, assumed to be incomplete|Incomplete Structures]]      
 * [[There are no relationships between type names]]
