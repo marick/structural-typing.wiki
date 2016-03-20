@@ -1,6 +1,6 @@
 #### canonical type description
 
-A canonical type description is a map from [paths](#path) to vectors of [check-preds](#check-preds). Here is a typical example:
+A canonical type description is a map from [paths](#path) to vectors of [checkers](#checker). Here is a typical example:
 
 ```clojure
 {[:a]     [required-path even?]
@@ -9,15 +9,15 @@ A canonical type description is a map from [paths](#path) to vectors of [check-p
 
 You can see a type's canonical description with [`description`](http://marick.github.io/structural-typing/structural-typing.type.html#var-description).
 
-#### check-preds
+#### checker
 
-A term used to distinguish predicates used on the right-hand sides of a [canonical type description](#canonical-type-description) from other predicates (such as those that [can be used in paths](https://github.com/marick/structural-typing/wiki/Predicates-in-paths)). In the following, `string?`, `required-path`, `pos?`, `even?`, and the anonymous function are all check-preds:
+A term used for predicates used on the right-hand sides of a [canonical type description](#canonical-type-description). In the following, `string?`, `pos?`, `even?`, and the anonymous function are all checkers:
 
     {:a [required-path string?]
      :b [pos? even?]
      :c [(show-as "small" #(< (count %) 5))]}
 
-A condensed type description like `(requires :a :b)` in effect adds `required-path` check-preds for each of its arguments.
+`required-path` isn't an actual checker. It, `reject-nil`, and `reject-missing`, actually affect what happens during path traversal.
 
 #### condensed type description
 
@@ -37,11 +37,11 @@ When a type is placed in a [type repo](#type-repo), the original description is 
 
 (Only relevant to predicate writers)
 
-Every [lifted](#lifted-predicate) [check-pred](#check-preds) produces a set of [oopsies](#oopsie) when it fails. Each oopsie contains an explainer function, associated with the check-pred, that converts the oopsie into a string.
+Every [lifted](#lifted-predicate) [checker](#checker) produces a set of [oopsies](#oopsie) when it fails. Each oopsie contains an explainer function, associated with the lifted checker, that converts the oopsie into a string.
 
 #### leaf value
 
-Type descriptions contain paths that descend through a structure. The value at the end of the descent is a leaf value. These are the values that are passed to the check-preds.
+Type descriptions contain paths that descend through a structure. The value at the end of the descent is a leaf value. These are the values that are passed to the checkers.
 
 #### literals
 
@@ -64,7 +64,7 @@ Some functions in `structural-typing.preds` produce more than one oopsie. They'r
 
 (Only relevant to predicate writers)
 
-An oopsie represents the failure of a [check-pred](#check-preds) to accept a [leaf value](#leaf-value). It contains the information necessary to produce pleasing error messages. Oopsies are defined [here](http://marick.github.io/structural-typing/structural-typing.assist.oopsie.html#var-oopsie).
+An oopsie represents the failure of a [checker](#checker) to accept a [leaf value](#leaf-value), or it represents `built-like`'s inability to fully follow a [path](#path) into the [whole value](#whole-value). It contains the information necessary to produce pleasing error messages. Oopsies are defined [here](http://marick.github.io/structural-typing/structural-typing.assist.oopsie.html#var-oopsie).
 
 #### path
 
@@ -84,4 +84,4 @@ There is a predefined global type repo that is manipulated with [type!](http://m
 
 #### whole value
 
-The whole value is the value passed to `built-like`. Most often, the type description will apply check-preds to individual substructures (leaf values) of the whole value.
+The whole value is the value passed to `built-like`. Most often, the type description will apply [checkers](#checker) to individual substructures (leaf values) of the whole value.
