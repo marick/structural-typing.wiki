@@ -1,5 +1,3 @@
-*Updated to 2.0 - note that 2.0 path elements are a superset of 1.0*
-
 This page is about what can be in the *path*. For readability, the brackets will be omitted sometimes: `{:a even?}` instead of `{[:a] [even?]}`.
 
 * **Keywords** and **strings** descend into maps and records.
@@ -14,7 +12,7 @@ This page is about what can be in the *path*. For readability, the brackets will
     (built-like {[ALL] even?} [1 2 3]) ; 1, 2, and 3 are checked
     ```
 
-* **RANGE** descends into part of a sequential collection. Integers are the same as one-element ranges.
+* **RANGE** descends into part of a sequential collection. **Integers** are the same as one-element ranges.
 
     ```clojure
     (built-like {[(RANGE 1 2)] even?} [1 2 3]) ; only 2 is checked
