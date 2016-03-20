@@ -37,6 +37,10 @@ Although you can, and often do, use canonical type descriptions, you'll often in
 * Behind the scenes: [[How checking and type definition works|How checking works]]
 * [[The `implies` predicate]]
 
+## Gotchas
+
+* [[What does [ALL][ALL] mean?]]
+
 ## [[Glossary]]
 
 
