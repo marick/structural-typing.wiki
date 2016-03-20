@@ -39,7 +39,7 @@ Although you can, and often do, use canonical type descriptions, you'll often in
 
 ## Gotchas
 
-* [[What does [ALL][ALL] mean?]]
+* [[Two-dimensional arrays|Gotcha: Two-dimensional arrays]]
 
 ## [[Glossary]]
 
