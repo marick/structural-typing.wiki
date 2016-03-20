@@ -28,4 +28,12 @@ user=> (built-like :X {})
 => nil
 ```
 
+One note on `requires-mentioned-paths`: you have to mention a path for it to be required. The preceding example would not require a `:c` key. The easiest way to require it is with `requires`:
+
+```clojure
+(type! :X (requires-mentioned-paths {:a odd? [:b ALL] even?}
+                                    (requires :c)))
+```
+
+You're being **very emphatic** that `:x` is required (by stating it twice). That doesn't hurt; the duplication will be removed when the [canonical type description](https://github.com/marick/structural-typing/wiki/Glossary#canonical-type-description) is created.
 
