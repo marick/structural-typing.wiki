@@ -91,5 +91,42 @@ When applied to `nil`, `even?` will throw an exception. That's treated as `false
 [2] should be `neg?`; it is `44`
 ```
 
-## The effect of `reject-nil`
+## The effect of `reject-nil` (and `required-path`)
 
+`reject-nil` will cause a `nil` whole value to be rejected.
+
+```clojure
+user=> (built-like {[] [string? reject-nil]} nil)
+The whole value should not be `nil`
+=> nil
+
+It also causes any path element to produce an error whenever it encounters a nil value:
+
+```clojure
+user=> (built-like {[ALL :a :b] [even? reject-nil]} 
+                   [nil {:a nil} {:a {:b nil}}]) 
+[0] has a `nil` value
+[1 :a] has a `nil` value
+[2 :a :b] has a `nil` value
+=> nil
+```
+
+Notice that the path in the error message identifies the location of the `nil`. Because Clojure tends to generate nils for missing values, a pure `reject-nil` error can be ambiguous:
+
+```clojure
+user=> (built-like {[ALL :a :b] [even? reject-nil]} 
+                   [{} {:a nil}]) 
+[0 :a] has a `nil` value
+[1 :a] has a `nil` value
+=> nil
+```
+
+For this reason, it's almost always the Right Thing to use `required-path` (which adds `reject-missing` to `reject-nil`):
+
+```clojure
+user=> (built-like {[ALL :a :b] [even? required-path]} 
+                   [{} {:a nil}]) 
+[0 :a] does not exist
+[1 :a] has a `nil` value
+=> nil
+```
