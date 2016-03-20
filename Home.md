@@ -33,6 +33,7 @@ Although you can, and often do, use canonical type descriptions, you'll often in
 
 ## Some esoteric topics
 
+* [[Rejecting extra keys]]
 * [[Helpful error messages from anonymous checkers]]
 * Behind the scenes: [[How checking and type definition works|How checking works]]
 * [[The `implies` predicate]]
