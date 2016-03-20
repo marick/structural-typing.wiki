@@ -41,6 +41,7 @@ Although you can, and often do, use canonical type descriptions, you'll often in
 ## Gotchas
 
 * [[Two-dimensional arrays|Gotcha: Two-dimensional arrays]]
+* [[Redefining types used in definitions of other types]]
 
 ## [[Glossary]]
 
