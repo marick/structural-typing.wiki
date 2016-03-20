@@ -17,7 +17,7 @@ A term used for predicates used on the right-hand sides of a [canonical type des
      :b [pos? even?]
      :c [(show-as "small" #(< (count %) 5))]}
 
-`required-path` isn't an actual checker. It, `reject-nil`, and `reject-missing`, actually affect what happens during path traversal.
+`required-path` is a so-called "pseudo-checker". It, `reject-nil`, and `reject-missing`, actually affect what happens during path traversal, rather than checking the results of a traversal.
 
 #### condensed type description
 
