@@ -25,7 +25,7 @@ Although you can, and often do, use canonical type descriptions, you'll often in
 (type! :X record? {:a even?} (requires :a :b))
 ```
 
-* [[Rejecting nil and missing values]]
+* [[Rejecting nil and missing values|Shorthand for rejecting nil and missing values]]
 * [[Paths from maps where checkers belong|Paths from maps on the right-hand side]]
 * [[Including type signifiers in type definitions]] (Building lines out of points)
 * [[Explicitly branching paths]]
