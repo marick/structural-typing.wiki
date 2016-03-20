@@ -20,7 +20,7 @@ user=> (type! :TwoD {[] [pred/not-empty? vector? required-path]
                      [ALL ALL] integer?})
 
 user=> (built-like :TwoD [])
-Value should be `not-empty?`; it is `[]`
+Value should be a non-empty collection; it is `[]`
 => nil
 
 user=> (built-like :TwoD [ 1 [] ])
