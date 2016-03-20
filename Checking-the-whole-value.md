@@ -11,12 +11,12 @@ Value should be `map?`; it is `[]`
 
 ##### Whole-structure and substructure checks can be combined
 
-Note that such value-wide predicates do not prevent the use of check-preds associated with more specific [paths](https://github.com/marick/structural-typing/wiki/Glossary#path). Consider:
+Note that such value-wide predicates do not prevent the use of check-preds associated with more specific [paths](https://github.com/marick/structural-typing/wiki/Glossary#path). Consider this somewhat contrived example of two different ways to complain about the same problem:
 
 ```clojure
 user=> (type! :X map? {:x even?})
 user=> (built-like :X 3)
-:x is not a path into `3`    ; Still checked, even though whole value is wrong.
+:x encountered `3` when a map or record was expected
 Value should be `map?`; it is `3`
 => nil
 ```
@@ -51,5 +51,3 @@ These two type descriptions are equivalent:
 (type! :Odd odd?)
 (type! :Odd {[] [odd?]})
 ```
-
-Next: [[The `implies` predicate|The-`implies`-predicate]]
