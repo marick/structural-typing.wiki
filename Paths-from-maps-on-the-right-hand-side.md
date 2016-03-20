@@ -18,6 +18,8 @@ Some people prefer definitions that look like the structures they define. This b
 (type! :X {:location (includes :Point)})
 ```
 
+`includes` works by looking up and substituting an existing type description.
+
 Maps and checkers can be mixed:
 
 ```clojure
