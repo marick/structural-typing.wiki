@@ -1,4 +1,4 @@
-[Condensed type descriptions](https://github.com/marick/structural-typing/wiki/Glossary#condensed-type-description) can have many elements. If one of them is a predicate, it is taken to be a [check-pred](https://github.com/marick/structural-typing/wiki/Glossary#check-preds) to be applied to the [whole value](https://github.com/marick/structural-typing/wiki/Glossary#whole-value).
+[Condensed type descriptions](https://github.com/marick/structural-typing/wiki/Glossary#condensed-type-description) can have many elements. If one of them is a predicate, it is taken to be a [checker](https://github.com/marick/structural-typing/wiki/Glossary#checker) to be applied to the [whole value](https://github.com/marick/structural-typing/wiki/Glossary#whole-value).
 
 ```clojure
 user=> (type! :X map?)
@@ -11,13 +11,13 @@ Value should be `map?`; it is `[]`
 
 ##### Whole-structure and substructure checks can be combined
 
-Note that such value-wide predicates do not prevent the use of check-preds associated with more specific [paths](https://github.com/marick/structural-typing/wiki/Glossary#path). Consider this somewhat contrived example of two different ways to complain about the same problem:
+Note that such value-wide predicates do not prevent the simultaneous use of more specific [paths](https://github.com/marick/structural-typing/wiki/Glossary#path). Here's an example of both asserting that a structure is a record and that it has particular contents:
 
 ```clojure
-user=> (type! :X map? {:x even?})
-user=> (built-like :X 3)
-:x encountered `3` when a map or record was expected
-Value should be `map?`; it is `3`
+user=> (type! :X record? {:x even?})
+user=> (built-like :X {:x 1})
+:x should be `even?`; it is `1`
+Value should be `record?`; it is `{:x 1}`
 => nil
 ```
 
