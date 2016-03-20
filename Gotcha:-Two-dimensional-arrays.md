@@ -27,4 +27,10 @@ user=> (built-like :TwoD [ 1 [] ])
 [0 ALL] encountered `1` when a collection was expected
 [0] should be `vector?`; it is `1`
 => nil
+
+;; The `required-path` is needed to disallow `nil`, since 
+;; (built-like {[] [any-checkers]} nil) => nil
+user=> (built-like :TwoD nil)
+The whole value should not be `nil`
+=> nil
 ```
