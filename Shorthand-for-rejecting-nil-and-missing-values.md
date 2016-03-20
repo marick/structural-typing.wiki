@@ -18,6 +18,14 @@ user=> (built-like :X [{} {:b 1} {:b {}} {:b {:c nil}}])
 => nil
 ```
 
-If you want to describe ...
+If you want to describe all fields of a structure and also mark them as required, you can use `requires-mentioned-paths`:
+
+```clojure
+user=> (type! :X (requires-mentioned-paths {:a odd? [:b ALL] even?}))
+user=> (built-like :X {})
+:a does not exist
+:b does not exist
+=> nil
+```
 
 
