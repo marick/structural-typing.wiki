@@ -17,7 +17,7 @@ A term used for predicates used on the right-hand sides of a [canonical type des
      :b [pos? even?]
      :c [(show-as "small" #(< (count %) 5))]}
 
-`required-path` is a so-called "pseudo-checker". It, `reject-nil`, and `reject-missing`, actually affect what happens during path traversal, rather than checking the results of a traversal.
+`required-path` is a so-called [pseudo-checker](#pseudo-checker). It, `reject-nil`, and `reject-missing`, actually affect what happens during path traversal, rather than checking the results of a traversal.
 
 #### condensed type description
 
@@ -43,10 +43,6 @@ Every [lifted](#lifted-predicate) [checker](#checker) produces a set of [oopsies
 
 Type descriptions contain paths that descend through a structure. The value at the end of the descent is a leaf value. These are the values that are passed to the checkers.
 
-#### literals
-
-TBW
-
 #### lifted predicate
 
 (Only relevant to predicate writers)
@@ -69,6 +65,10 @@ An oopsie represents the failure of a [checker](#checker) to accept a [leaf valu
 #### path
 
 A path is a declarative program for descending into a structure to produce zero or more [leaf values](#leaf-value). For example, `[:a ALL :b]` takes a map, selects the `:a` value, expects to find a collection of some sort, selects all the elements, and - from each of them - selects the `:b` value.
+
+#### pseudo-checker 
+
+Pseudo-checkers `required-path`, `reject-missing`, and `reject-nil` appear alongside [checkers](#checker) in a [canonical type description](#canonical-type-description), but their purpose is actually to modify how `built-like` applies a [path](#path) to a [whole value](#whole-value). `reject-missing` causes `built-like` to report errors for truncated structures; `reject-nil` causes it to produce errors when `nil` is encountered; and `required-path` is the union of the previous two.
 
 #### pipeline
 
