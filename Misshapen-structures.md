@@ -1,5 +1,3 @@
-*Updated to 2.0. Handling of misshapen structures was much more crude in 1.X*
-
 If a structure is so misshapen that, for example, `built-like` tries to follow the path `[:a :b]` into `{:a 1}`, an error results. These errors are handled the same as errors from failing checkers. For example:
 
 ```clojure
@@ -10,9 +8,7 @@ user=> (built-like {[ALL :a] even?}
 => nil
 ```
 
-The rest of this page describes what kinds of values count as "misshapen". 
-
-What happens if a path is too long for a structure - such as following [:a :b] into {} - is described in [[truncated structures]]. `nil` presents issues that deserve [[their own page|the problem of nil]].
+The rest of this page describes what kinds of values count as "misshapen". What happens if a path is too long for a structure - such as following [:a :b] into {} - is described in [[truncated structures]]. `nil` presents issues that deserve [[their own page|the problem of nil]].
 
 
 * **Keywords** and **strings** require maps or records
@@ -45,7 +41,7 @@ What happens if a path is too long for a structure - such as following [:a :b] i
 
     Maps are rejected because I think that an attempt to descend into each of the key-value pairs making up the map is awfully likely to indicate a map is where it didn't belong. Far more likely, in fact, than that descending into a map as a collection of pairs provides some useful checking that couldn't be done more clearly otherwise. But I could be convinced to change my mind.
 
-* **RANGE** and **integers** require a sequential collection
+* **RANGE** and **integers** require sequential collections
 
     ```clojure
     user=> (built-like {[(RANGE 1 2)] even?} 1)
