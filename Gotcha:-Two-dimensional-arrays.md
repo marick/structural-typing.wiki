@@ -11,3 +11,20 @@ The issue is that there is no such type as "two-dimensional array" in Clojure. I
 
 But try convincing my subconscious of that.
 
+If you want to match my subconscious's idea of a two-dimensional array, you want something like this:
+
+```clojure
+user=> (require '[structural-typing.preds :as pred])
+user=> (type! :TwoD {[] [pred/not-empty? vector? required-path]
+                     [ALL] vector?
+                     [ALL ALL] integer?})
+
+user=> (built-like :TwoD [])
+Value should be `not-empty?`; it is `[]`
+=> nil
+
+user=> (built-like :TwoD [ 1 [] ])
+[0 ALL] encountered `1` when a collection was expected
+[0] should be `vector?`; it is `1`
+=> nil
+```
