@@ -11,7 +11,7 @@ Each path is used to descend into a [whole value](https://github.com/marick/stru
 
 ## Descending into structures
 
-The happy path is when the path matches the whole value. What happens, though, when the next path element is `:a` and the descent is positioned at a vector? Or if the path `[:a :b :c]` is applied to the empty map?
+The happy case is when the path matches the whole value's structure. What happens, though, when the next path element is `:a` and the next bit of the structure isn't associative? Or if the next bit *is* a map but it doesn't have an `:a` key?
 
 * [[Misshapen structures]]
 * [[Truncated structures]]
