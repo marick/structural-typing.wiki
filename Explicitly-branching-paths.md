@@ -1,4 +1,4 @@
-In a map, you'll often have several keys that use the same [checkers](https://github.com/marick/structural-typing/wiki/Glossary#checkers)). It's a bit annoying to repeat them:
+In a map, you'll often have several keys that use the same [checkers](https://github.com/marick/structural-typing/wiki/Glossary#checkers). It's a bit annoying to repeat them:
 
 ```clojure
 (type! :Point {:x integer?
